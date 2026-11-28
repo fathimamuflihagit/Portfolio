@@ -1,6 +1,5 @@
 {
   "_readme": "Everything personal on the site is read from this file. Edit a value, save, and push. Any value that starts with 'TODO:' is hidden on the live site until you replace it. An empty string (\"\") hides the matching link or button. Keys that start with an underscore are notes for you and are ignored by the site.",
-
   "person": {
     "name": "Fathima Mufliha",
     "first_name": "Fathima",
@@ -12,7 +11,6 @@
     "photo_alt": "Portrait of Fathima Mufliha",
     "resume": "assets/resume.pdf"
   },
-
   "site": {
     "_url_help": "The full address of the live site, ending with a slash. Change this if you rename the repo or add a custom domain.",
     "url": "https://fathimamuflihagit.github.io/Portfolio/",
@@ -20,7 +18,6 @@
     "_formspree_help": "Paste only the form ID from Formspree, for example 'xyzabcde' from https://formspree.io/f/xyzabcde. See the README.",
     "formspree_id": ""
   },
-
   "links": {
     "_email_help": "Add your email to show the email row and the copy button. Leave empty to hide them.",
     "email": "muflihaishaqkp@gmail.com",
@@ -28,12 +25,10 @@
     "github": "https://github.com/fathimamuflihagit",
     "tableau_public": ""
   },
-
   "availability": {
     "pill": "Available for Co-op · May 2027",
     "summary": "Seeking a co-op or internship for Spring or Summer 2027. Available from May 2027."
   },
-
   "hero": {
     "rotator_label": "Open to roles as",
     "roles": [
@@ -49,7 +44,6 @@
     "primary_cta": "View projects",
     "secondary_cta": "Download resume"
   },
-
   "education": {
     "credential": "Ontario College Graduate Certificate",
     "program": "Applied Data Analytics and Visualization",
@@ -59,15 +53,25 @@
     "status": "Semester 1 student",
     "expected_graduation": "April 2027"
   },
-
   "_stats_help": "Each stat is counted from your data, so it stays honest. Sources you can use: projects_active (In progress + Completed), projects_completed, projects_total, tools, datasets, courses_current, courses_completed, certifications_earned. To type a number yourself, replace \"source\" with \"value\": 5.",
   "stats": [
-    { "label": "Projects completed or in progress", "source": "projects_active" },
-    { "label": "Tools in my toolkit", "source": "tools" },
-    { "label": "Public datasets", "source": "datasets" },
-    { "label": "Courses this semester", "source": "courses_current" }
+    {
+      "label": "Projects completed or in progress",
+      "source": "projects_active"
+    },
+    {
+      "label": "Tools in my toolkit",
+      "source": "tools"
+    },
+    {
+      "label": "Public datasets",
+      "source": "datasets"
+    },
+    {
+      "label": "Courses this semester",
+      "source": "courses_current"
+    }
   ],
-
   "about": {
     "_help": "Three or four short sentences. Rewrite these so they sound like you.",
     "paragraphs": [
@@ -101,13 +105,18 @@
       ]
     }
   },
-
   "recruiter": {
     "summary": "Graduate certificate student in Applied Data Analytics and Visualization at Sheridan College, expected to finish in April 2027 and looking for a co-op or internship from May 2027. Beginner-level, hands-on experience with Excel, SQL, Python, R, Power BI and Tableau, shown through portfolio projects on public datasets across BI, marketing, finance and operations.",
-    "top_skills": ["Excel", "SQL (MySQL)", "Python", "R", "Power BI", "Tableau"],
+    "top_skills": [
+      "Excel",
+      "SQL (MySQL)",
+      "Python",
+      "R",
+      "Power BI",
+      "Tableau"
+    ],
     "work_authorization": "Permanent Resident in Canada."
   },
-
   "skills": {
     "note": "All at beginner level, learned through coursework and practice projects. Select a tool to see the projects that use it.",
     "_help": "The name of each tool must match the names used in the \"tools\" list of each project in projects.json. \"icon\" is the name of a logo file in assets/img/icons (from https://simpleicons.org, without .svg); leave it empty to show the short monogram instead. \"color\" is the tile colour and \"ink\" is the logo or letter colour on it.",
@@ -115,35 +124,97 @@
       {
         "name": "Analysis",
         "tools": [
-          { "name": "Excel", "monogram": "X", "icon": "", "color": "#217346", "ink": "#ffffff", "detail": "" },
-          { "name": "Python", "monogram": "Py", "icon": "python", "color": "#3776AB", "ink": "#FFD43B", "detail": "pandas, matplotlib" },
-          { "name": "R", "monogram": "R", "icon": "r", "color": "#276DC3", "ink": "#ffffff", "detail": "" }
+          {
+            "name": "Excel",
+            "monogram": "X",
+            "icon": "",
+            "color": "#217346",
+            "ink": "#ffffff",
+            "detail": ""
+          },
+          {
+            "name": "Python",
+            "monogram": "Py",
+            "icon": "python",
+            "color": "#3776AB",
+            "ink": "#FFD43B",
+            "detail": "pandas, matplotlib"
+          },
+          {
+            "name": "R",
+            "monogram": "R",
+            "icon": "r",
+            "color": "#276DC3",
+            "ink": "#ffffff",
+            "detail": ""
+          }
         ]
       },
       {
         "name": "Visualization",
         "tools": [
-          { "name": "Power BI", "monogram": "BI", "icon": "", "color": "#F2C811", "ink": "#252423", "detail": "" },
-          { "name": "Tableau", "monogram": "Tb", "icon": "", "color": "#E97627", "ink": "#ffffff", "detail": "" }
+          {
+            "name": "Power BI",
+            "monogram": "BI",
+            "icon": "",
+            "color": "#F2C811",
+            "ink": "#252423",
+            "detail": ""
+          },
+          {
+            "name": "Tableau",
+            "monogram": "Tb",
+            "icon": "",
+            "color": "#E97627",
+            "ink": "#ffffff",
+            "detail": ""
+          }
         ]
       },
       {
         "name": "Data & Cloud",
         "tools": [
-          { "name": "MySQL", "monogram": "SQL", "icon": "", "color": "#00758F", "ink": "#ffffff", "detail": "" },
-          { "name": "AWS", "monogram": "aws", "icon": "", "color": "#232F3E", "ink": "#FF9900", "detail": "Cloud fundamentals" }
+          {
+            "name": "MySQL",
+            "monogram": "SQL",
+            "icon": "",
+            "color": "#00758F",
+            "ink": "#ffffff",
+            "detail": ""
+          },
+          {
+            "name": "AWS",
+            "monogram": "aws",
+            "icon": "",
+            "color": "#232F3E",
+            "ink": "#FF9900",
+            "detail": "Cloud fundamentals"
+          }
         ]
       },
       {
         "name": "Business & PM",
         "tools": [
-          { "name": "MS Project", "monogram": "P", "icon": "", "color": "#31752F", "ink": "#ffffff", "detail": "" }
+          {
+            "name": "MS Project",
+            "monogram": "P",
+            "icon": "",
+            "color": "#31752F",
+            "ink": "#ffffff",
+            "detail": ""
+          }
         ],
-        "concepts": ["WBS", "Gantt charts", "Critical path", "KPIs", "Stakeholders", "Risk register"]
+        "concepts": [
+          "WBS",
+          "Gantt charts",
+          "Critical path",
+          "KPIs",
+          "Stakeholders",
+          "Risk register"
+        ]
       }
     ]
   },
-
   "role_labels": {
     "_help": "Short role tags used in projects.json on the left, the full job title shown on the site on the right.",
     "BI": "Business Intelligence Analyst",
@@ -154,22 +225,41 @@
     "Business Analyst": "Technical Business Analyst",
     "Operations & HR": "Operations / HR Analyst"
   },
-
   "process": {
     "intro": "Every project here follows the same six steps, so the reasoning is easy to follow from question to recommendation.",
     "steps": [
-      { "name": "Ask", "text": "Pin down the business question and who needs the answer." },
-      { "name": "Prepare", "text": "Find the right data and check where it came from." },
-      { "name": "Process", "text": "Clean it, document every change, and validate the result." },
-      { "name": "Analyze", "text": "Look for patterns, test assumptions, and measure what matters." },
-      { "name": "Share", "text": "Build a clear visual story for the people who will use it." },
-      { "name": "Act", "text": "Turn the finding into a recommendation someone can act on." }
+      {
+        "name": "Ask",
+        "text": "Pin down the business question and who needs the answer."
+      },
+      {
+        "name": "Prepare",
+        "text": "Find the right data and check where it came from."
+      },
+      {
+        "name": "Process",
+        "text": "Clean it, document every change, and validate the result."
+      },
+      {
+        "name": "Analyze",
+        "text": "Look for patterns, test assumptions, and measure what matters."
+      },
+      {
+        "name": "Share",
+        "text": "Build a clear visual story for the people who will use it."
+      },
+      {
+        "name": "Act",
+        "text": "Turn the finding into a recommendation someone can act on."
+      }
     ]
   },
-
   "journey": {
     "_help": "Dates use the format YYYY-MM. The chart draws itself from these dates.",
-    "axis": { "start": "2026-09", "end": "2027-08" },
+    "axis": {
+      "start": "2026-09",
+      "end": "2027-08"
+    },
     "phases": [
       {
         "title": "Semester 1",
@@ -178,13 +268,34 @@
         "status": "In progress",
         "summary": "Foundations: statistics, databases, analytics platforms and project management.",
         "courses": [
-          { "code": "MATH54937", "name": "Statistics and Data Analytics" },
-          { "code": "MGMT51463", "name": "Project and Performance Management" },
-          { "code": "DBAS56663", "name": "Data Management, Governance and Databases" },
-          { "code": "INFO50954", "name": "Visual Analytics with AI and Cloud Platforms 1" },
-          { "code": "INFO51486", "name": "Data Analytics and Visualization Platforms" },
-          { "code": "BUSM52262", "name": "Business Competencies and Industry Project Preparation" },
-          { "code": "INFO57747", "name": "Introduction to Data Analytics and Information Systems" }
+          {
+            "code": "MATH54937",
+            "name": "Statistics and Data Analytics"
+          },
+          {
+            "code": "MGMT51463",
+            "name": "Project and Performance Management"
+          },
+          {
+            "code": "DBAS56663",
+            "name": "Data Management, Governance and Databases"
+          },
+          {
+            "code": "INFO50954",
+            "name": "Visual Analytics with AI and Cloud Platforms 1"
+          },
+          {
+            "code": "INFO51486",
+            "name": "Data Analytics and Visualization Platforms"
+          },
+          {
+            "code": "BUSM52262",
+            "name": "Business Competencies and Industry Project Preparation"
+          },
+          {
+            "code": "INFO57747",
+            "name": "Introduction to Data Analytics and Information Systems"
+          }
         ]
       },
       {
@@ -194,12 +305,30 @@
         "status": "Coming next",
         "summary": "Visual analytics applied to business functions, plus an industry project.",
         "courses": [
-          { "code": "", "name": "Visual Analytics for Marketing and Sales" },
-          { "code": "", "name": "Visual Analytics for Logistics, Finance and HR" },
-          { "code": "", "name": "Visual Analytics with AI and Cloud Platforms 2" },
-          { "code": "", "name": "Strategic and Ethical Decision-Making" },
-          { "code": "", "name": "Industry Project: Data Analytics" },
-          { "code": "", "name": "Careers in Data Analytics" }
+          {
+            "code": "",
+            "name": "Visual Analytics for Marketing and Sales"
+          },
+          {
+            "code": "",
+            "name": "Visual Analytics for Logistics, Finance and HR"
+          },
+          {
+            "code": "",
+            "name": "Visual Analytics with AI and Cloud Platforms 2"
+          },
+          {
+            "code": "",
+            "name": "Strategic and Ethical Decision-Making"
+          },
+          {
+            "code": "",
+            "name": "Industry Project: Data Analytics"
+          },
+          {
+            "code": "",
+            "name": "Careers in Data Analytics"
+          }
         ]
       },
       {
@@ -212,10 +341,13 @@
       }
     ],
     "milestones": [
-      { "title": "Expected graduation", "date": "2027-04", "label": "April 2027" }
+      {
+        "title": "Expected graduation",
+        "date": "2027-04",
+        "label": "April 2027"
+      }
     ]
   },
-
   "certifications": {
     "_help": "Status can be Planned, In progress or Earned. When you earn one, change the status, add the date (for example 'March 2027') and paste your credential link into credential_url. Optional: add a \"progress\" block (see the PL-300 entry) to show training completed before the exam, with a button that asks visitors to request your transcript through the contact form. Optional: add \"target\": \"2027-03\" to show a planned exam month on the journey chart.",
     "items": [
@@ -231,44 +363,169 @@
           "title": "Microsoft Learn progress",
           "summary": "All 7 learning paths and 22 modules for this exam, finished between September and October 2026. Badge and trophy images are shown from Microsoft Learn.",
           "stats": [
-            { "value": "7 / 7", "label": "Learning paths (trophies)" },
-            { "value": "22", "label": "Modules (badges)" },
-            { "value": "19 h 52 min", "label": "Training time" }
+            {
+              "value": "7 / 7",
+              "label": "Learning paths (trophies)"
+            },
+            {
+              "value": "22",
+              "label": "Modules (badges)"
+            },
+            {
+              "value": "19 h 52 min",
+              "label": "Training time"
+            }
           ],
           "items_label": "Learning paths (trophies)",
           "items": [
-            { "title": "Get started with Microsoft data analytics", "date": "2026-09-15", "image": "https://learn.microsoft.com/en-us/training/achievements/overview-data-analysis-power-bi.svg" },
-            { "title": "Prepare data for analysis with Power BI", "date": "2026-10-06", "image": "https://learn.microsoft.com/en-us/training/achievements/data-preparation-in-power-bi.svg" },
-            { "title": "Model data with Power BI", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/model-data-power-bi.svg" },
-            { "title": "Use DAX in semantic models", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/use-dax-power-bi-desktop.svg" },
-            { "title": "Prepare and visualize data with Microsoft Power BI", "date": "2026-10-11", "image": "https://learn.microsoft.com/en-us/training/achievements/generic-trophy.svg" },
-            { "title": "Design effective reports in Power BI", "date": "2026-10-13", "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective.svg" },
-            { "title": "Manage and secure Power BI", "date": "2026-10-14", "image": "https://learn.microsoft.com/en-us/training/achievements/deploy-and-maintain-data-in-power-bi.svg" }
+            {
+              "title": "Get started with Microsoft data analytics",
+              "date": "2026-09-15",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/overview-data-analysis-power-bi.svg"
+            },
+            {
+              "title": "Prepare data for analysis with Power BI",
+              "date": "2026-10-06",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/data-preparation-in-power-bi.svg"
+            },
+            {
+              "title": "Model data with Power BI",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/model-data-power-bi.svg"
+            },
+            {
+              "title": "Use DAX in semantic models",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/use-dax-power-bi-desktop.svg"
+            },
+            {
+              "title": "Prepare and visualize data with Microsoft Power BI",
+              "date": "2026-10-11",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/generic-trophy.svg"
+            },
+            {
+              "title": "Design effective reports in Power BI",
+              "date": "2026-10-13",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective.svg"
+            },
+            {
+              "title": "Manage and secure Power BI",
+              "date": "2026-10-14",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/deploy-and-maintain-data-in-power-bi.svg"
+            }
           ],
           "badges_label": "Module badges",
           "badges": [
-            { "title": "Explore the analytics process that turns data into insights", "date": "2026-09-15", "image": "https://learn.microsoft.com/en-us/training/achievements/data-analytics-and-microsoft.svg" },
-            { "title": "Get started building with Power BI", "date": "2026-09-15", "image": "https://learn.microsoft.com/en-us/training/achievements/get-started-power-bi.svg" },
-            { "title": "Introduction to end-to-end analytics using Microsoft Fabric", "date": "2026-09-15", "image": "https://learn.microsoft.com/en-us/training/achievements/introduction-end-analytics-use-microsoft-fabric.svg" },
-            { "title": "Get started with Copilot in Power BI", "date": "2026-09-15", "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-module.svg" },
-            { "title": "Get data in Power BI", "date": "2026-09-23", "image": "https://learn.microsoft.com/en-us/training/achievements/get-data.svg" },
-            { "title": "Clean, transform, and load data in Power BI", "date": "2026-09-30", "image": "https://learn.microsoft.com/en-us/training/achievements/clean-transform-and-load-data-in-power-bi.svg" },
-            { "title": "Choose a Power BI model framework", "date": "2026-10-06", "image": "https://learn.microsoft.com/en-us/training/achievements/choose-power-bi-model-framework.svg" },
-            { "title": "Configure a semantic model", "date": "2026-10-07", "image": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg" },
-            { "title": "Write DAX formulas for semantic models", "date": "2026-10-08", "image": "https://learn.microsoft.com/en-us/training/achievements/dax-power-bi-write-formulas.svg" },
-            { "title": "Create DAX calculations in semantic models", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/add-measures-power-bi-desktop.svg" },
-            { "title": "Modify DAX filter context in semantic models", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/modify-dax-filter-context-power-bi-desktop.svg" },
-            { "title": "Use DAX time intelligence functions in semantic models", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/use-dax-power-bi-desktop.svg" },
-            { "title": "Create visual calculations in Power BI Desktop", "date": "2026-10-10", "image": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg" },
-            { "title": "Scope report design requirements", "date": "2026-10-11", "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-requirements.svg" },
-            { "title": "Design Power BI reports", "date": "2026-10-11", "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-reports.svg" },
-            { "title": "Enhance Power BI report designs for the user experience", "date": "2026-10-12", "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-user-experience.svg" },
-            { "title": "Perform analytics in Power BI", "date": "2026-10-13", "image": "https://learn.microsoft.com/en-us/training/achievements/perform-analytics-power-bi.svg" },
-            { "title": "Manage workspaces in Power BI service", "date": "2026-10-13", "image": "https://learn.microsoft.com/en-us/training/achievements/create-manage-workspaces-power-bi.svg" },
-            { "title": "Manage semantic models in Power BI", "date": "2026-10-13", "image": "https://learn.microsoft.com/en-us/training/achievements/manage-datasets-in-power-bi.svg" },
-            { "title": "Choose a content distribution method", "date": "2026-10-13", "image": "https://learn.microsoft.com/en-us/training/achievements/create-manage-workspaces-power-bi.svg" },
-            { "title": "Create dashboards in Power BI", "date": "2026-10-14", "image": "https://learn.microsoft.com/en-us/training/achievements/create-dashboards-power-bi.svg" },
-            { "title": "Secure data access in Power BI", "date": "2026-10-14", "image": "https://learn.microsoft.com/en-us/training/achievements/row-level-security-power-bi.svg" }
+            {
+              "title": "Explore the analytics process that turns data into insights",
+              "date": "2026-09-15",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/data-analytics-and-microsoft.svg"
+            },
+            {
+              "title": "Get started building with Power BI",
+              "date": "2026-09-15",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/get-started-power-bi.svg"
+            },
+            {
+              "title": "Introduction to end-to-end analytics using Microsoft Fabric",
+              "date": "2026-09-15",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/introduction-end-analytics-use-microsoft-fabric.svg"
+            },
+            {
+              "title": "Get started with Copilot in Power BI",
+              "date": "2026-09-15",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-module.svg"
+            },
+            {
+              "title": "Get data in Power BI",
+              "date": "2026-09-23",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/get-data.svg"
+            },
+            {
+              "title": "Clean, transform, and load data in Power BI",
+              "date": "2026-09-30",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/clean-transform-and-load-data-in-power-bi.svg"
+            },
+            {
+              "title": "Choose a Power BI model framework",
+              "date": "2026-10-06",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/choose-power-bi-model-framework.svg"
+            },
+            {
+              "title": "Configure a semantic model",
+              "date": "2026-10-07",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg"
+            },
+            {
+              "title": "Write DAX formulas for semantic models",
+              "date": "2026-10-08",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/dax-power-bi-write-formulas.svg"
+            },
+            {
+              "title": "Create DAX calculations in semantic models",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/add-measures-power-bi-desktop.svg"
+            },
+            {
+              "title": "Modify DAX filter context in semantic models",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/modify-dax-filter-context-power-bi-desktop.svg"
+            },
+            {
+              "title": "Use DAX time intelligence functions in semantic models",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/use-dax-power-bi-desktop.svg"
+            },
+            {
+              "title": "Create visual calculations in Power BI Desktop",
+              "date": "2026-10-10",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg"
+            },
+            {
+              "title": "Scope report design requirements",
+              "date": "2026-10-11",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-requirements.svg"
+            },
+            {
+              "title": "Design Power BI reports",
+              "date": "2026-10-11",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-reports.svg"
+            },
+            {
+              "title": "Enhance Power BI report designs for the user experience",
+              "date": "2026-10-12",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/power-bi-effective-user-experience.svg"
+            },
+            {
+              "title": "Perform analytics in Power BI",
+              "date": "2026-10-13",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/perform-analytics-power-bi.svg"
+            },
+            {
+              "title": "Manage workspaces in Power BI service",
+              "date": "2026-10-13",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/create-manage-workspaces-power-bi.svg"
+            },
+            {
+              "title": "Manage semantic models in Power BI",
+              "date": "2026-10-13",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/manage-datasets-in-power-bi.svg"
+            },
+            {
+              "title": "Choose a content distribution method",
+              "date": "2026-10-13",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/create-manage-workspaces-power-bi.svg"
+            },
+            {
+              "title": "Create dashboards in Power BI",
+              "date": "2026-10-14",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/create-dashboards-power-bi.svg"
+            },
+            {
+              "title": "Secure data access in Power BI",
+              "date": "2026-10-14",
+              "image": "https://learn.microsoft.com/en-us/training/achievements/row-level-security-power-bi.svg"
+            }
           ],
           "request_note": "My full Microsoft Learn transcript is available on request.",
           "request_label": "Request my Microsoft Learn transcript",
@@ -276,13 +533,127 @@
         }
       },
       {
-        "name": "Tableau Desktop Foundations",
-        "issuer": "Salesforce",
-        "note": "Formerly Tableau Desktop Specialist",
-        "status": "Planned",
+        "name": "Tableau Certified Data Analyst",
+        "issuer": "Salesforce (Tableau)",
+        "note": "Exam preparation: Tableau Fundamentals course complete. Exam not yet taken.",
+        "status": "In progress",
         "date": "",
-        "url": "https://trailhead.salesforce.com/credentials/tableaudesktopfoundations",
-        "credential_url": ""
+        "url": "https://elearning.tableau.com/path/analyst-learning-path",
+        "credential_url": "",
+        "progress": {
+          "title": "Tableau Fundamentals (Analyst learning path)",
+          "summary": "Completed all 10 sections and 38 lessons of the Tableau Fundamentals course, from connecting to data through calculated fields, analytics, dashboards and stories. Select a section to see its lessons.",
+          "stats": [
+            {
+              "value": "10 / 10",
+              "label": "Course sections"
+            },
+            {
+              "value": "38",
+              "label": "Lessons completed"
+            },
+            {
+              "value": "Nov 2026",
+              "label": "Course finished"
+            }
+          ],
+          "items_label": "Course sections",
+          "items_style": "groups",
+          "items": [
+            {
+              "title": "Connect to and Customize Data",
+              "lessons": [
+                "Connecting to Data",
+                "Customizing a Data Source",
+                "Working with a Data Extract"
+              ]
+            },
+            {
+              "title": "Organize Data and Create Filters",
+              "lessons": [
+                "Creating Groups in Your Data",
+                "Creating Hierarchies in Your Data",
+                "Understanding Filtering in Tableau",
+                "Filtering Your Data",
+                "Sorting Your Data",
+                "Using Sets to Highlight Data"
+              ]
+            },
+            {
+              "title": "Build Common Views",
+              "lessons": [
+                "Working with Dates to Visualize Time-Based Data",
+                "Creating Custom Date Fields and Hierarchies",
+                "Comparing Multiple Measures in Views",
+                "Using Scatter Plots to Show Relationships Between Measures",
+                "Creating Spreadsheet-like Views Using Text Tables",
+                "Using a Highlight Table to Show Specific Values",
+                "Showing Breakdowns of the Whole Using Pie Charts",
+                "Showing Breakdowns of the Whole Using Tree Maps",
+                "Using Bar-in-Bar Charts and Bullet Graphs to Compare Measures"
+              ]
+            },
+            {
+              "title": "Map Geographic Data",
+              "lessons": [
+                "Creating Symbol and Filled Maps",
+                "Creating a Density Map"
+              ]
+            },
+            {
+              "title": "Create Calculated Fields",
+              "lessons": [
+                "Creating Calculated Fields for Deeper Analysis",
+                "Working with String and Type Conversion Functions",
+                "Working with Date Functions",
+                "Working with Aggregate Functions"
+              ]
+            },
+            {
+              "title": "Apply Table Calculations",
+              "lessons": [
+                "Using Quick Table Calculations to Analyze Data"
+              ]
+            },
+            {
+              "title": "Apply Analytics",
+              "lessons": [
+                "Highlighting Values with Reference Lines and Bands",
+                "Using Parameters to Control Data in the View",
+                "Using Histograms and Box & Whisker Plots to Show Distribution"
+              ]
+            },
+            {
+              "title": "Work with Multiple Data Sources",
+              "lessons": [
+                "Creating Relationships between Tables",
+                "Joining Tables Using a Common Field",
+                "Using Unions to Combine Data",
+                "Blending Multiple Data Sources Using a Common Field"
+              ]
+            },
+            {
+              "title": "Create Dashboards and Stories",
+              "lessons": [
+                "Building a Dashboard",
+                "Creating Interactive Dashboards Using Actions",
+                "Refining a Dashboard",
+                "Telling Stories with Data"
+              ]
+            },
+            {
+              "title": "Share and Publish Content",
+              "lessons": [
+                "Publishing Workbooks",
+                "Exporting and Downloading Content"
+              ]
+            }
+          ],
+          "request_note": "My Tableau eLearning course record is available on request.",
+          "request_label": "Request my Tableau course record",
+          "request_message": "Hi Fathima, could you please send me your Tableau eLearning course record for the Tableau Fundamentals / Data Analyst learning path?"
+        },
+        "url_label": "Tableau learning path"
       },
       {
         "name": "AWS Certified Cloud Practitioner",
@@ -302,26 +673,61 @@
             "image": "https://images.credly.com/size/340x340/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob",
             "url": "https://www.credly.com/badges/397a6991-7863-4858-b596-86d5d36b78b6",
             "url_label": "Verify on Credly",
-            "skills": ["AWS Architecture", "AWS Cloud", "AWS Core Services", "AWS Pricing", "AWS Support"]
+            "skills": [
+              "AWS Architecture",
+              "AWS Cloud",
+              "AWS Core Services",
+              "AWS Pricing",
+              "AWS Support"
+            ]
           },
           "stats": [
-            { "value": "10 / 10", "label": "Course modules" },
-            { "value": "1", "label": "Verified training badge" },
-            { "value": "Oct 2026", "label": "Badge issued" }
+            {
+              "value": "10 / 10",
+              "label": "Course modules"
+            },
+            {
+              "value": "1",
+              "label": "Verified training badge"
+            },
+            {
+              "value": "Oct 2026",
+              "label": "Badge issued"
+            }
           ],
           "items_label": "Course modules",
           "items_style": "list",
           "items": [
-            { "title": "Cloud Concepts Overview" },
-            { "title": "Cloud Economics and Billing" },
-            { "title": "AWS Global Infrastructure Overview" },
-            { "title": "Cloud Security" },
-            { "title": "Networking and Content Delivery" },
-            { "title": "Compute" },
-            { "title": "Storage" },
-            { "title": "Databases" },
-            { "title": "Cloud Architecture" },
-            { "title": "Automatic Scaling and Monitoring" }
+            {
+              "title": "Cloud Concepts Overview"
+            },
+            {
+              "title": "Cloud Economics and Billing"
+            },
+            {
+              "title": "AWS Global Infrastructure Overview"
+            },
+            {
+              "title": "Cloud Security"
+            },
+            {
+              "title": "Networking and Content Delivery"
+            },
+            {
+              "title": "Compute"
+            },
+            {
+              "title": "Storage"
+            },
+            {
+              "title": "Databases"
+            },
+            {
+              "title": "Cloud Architecture"
+            },
+            {
+              "title": "Automatic Scaling and Monitoring"
+            }
           ]
         }
       },
@@ -335,7 +741,6 @@
       }
     ]
   },
-
   "notes": {
     "_help": "Each note is a Markdown file in the /notes folder. Add an entry here to list it. Set published to false to keep a draft off the site. The section hides itself when nothing is published.",
     "intro": "Short posts on what I'm learning and how I work.",
@@ -358,7 +763,6 @@
       }
     ]
   },
-
   "sections": {
     "_help": "Short intro lines shown under the section headings.",
     "bring_title": "What I bring",
@@ -367,7 +771,6 @@
     "journey_intro": "Two academic semesters at Sheridan College, then a work term from May 2027.",
     "certifications_intro": "Planned alongside coursework. Each one is marked as earned only once it is."
   },
-
   "contact": {
     "closing": "Thanks for reading this far. If you're hiring a co-op student who is careful with data and keen to learn, I'd love to hear from you.",
     "form_intro": "Send a note and I'll reply within a couple of days."

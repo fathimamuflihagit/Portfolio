@@ -518,3 +518,16 @@ Only put numbers in a story that come from your own work, and label estimates as
 ## Making sure visitors see your changes
 
 Browsers keep copies of the CSS and JavaScript files. The links to them end in a version, for example `css/style.css?v=20261128c`. After you change any file in `css/` or `js/`, change that version everywhere it appears (in `index.html`, `project.html`, `js/main.js`, `js/projects.js` and `js/story.js`) to a new value, such as today's date. Use your editor's "find and replace in files". Every link must use the same version.
+
+## Certification progress (training finished, exam not yet taken)
+
+A certification in `data/site.json` can have a `progress` block, which shows under the card. The fields are:
+- `title`, `summary` and `stats`
+- `items`, which can be shown three ways:
+  - **Default:** learning-path trophies with images
+  - **`"items_style": "list"`:** a ticked list of modules
+  - **`"items_style": "groups"`:** course sections, each with `"lessons": [...]`, that open to show their lessons
+- optional `badges` and `earned_badge`
+- `request_label`, `request_note` and `request_message` for the "request my record" button
+
+On the certification itself, `url_label` changes the text of its link.

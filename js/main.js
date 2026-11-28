@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261128c';
+} from './projects.js?v=20261128e';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -645,7 +645,7 @@ function renderCertifications(site) {
           'div',
           { class: 'cert__links' },
           credential ? externalLink(credential, 'View credential', 'text-link', item.name) : null,
-          details ? externalLink(details, credential ? 'About this certification' : 'Exam details', 'text-link', item.name) : null
+          details ? externalLink(details, isTodo(item.url_label) ? (credential ? 'About this certification' : 'Exam details') : item.url_label, 'text-link', item.name) : null
         ),
         progress ? certProgress(progress, item.name) : null
       )
@@ -748,7 +748,34 @@ function certProgress(progress, certName) {
           trophies.map((entry, i) => el('li', null, el('span', { class: 'module-list__check' }, icon('check')), el('span', { class: 'module-list__num', text: `Module ${i + 1}` }), el('span', { text: entry.title })))
         )
       : null,
-    trophies.length && progress.items_style !== 'list'
+    trophies.length && progress.items_style === 'groups'
+      ? el(
+          'ol',
+          { class: 'lesson-groups', 'aria-label': `${isTodo(progress.items_label) ? 'Sections' : progress.items_label} completed` },
+          trophies.map((entry, i) => {
+            const lessons = (entry.lessons || []).filter((lesson) => !isTodo(lesson));
+            const node = el(
+              'li',
+              { class: 'lesson-group' },
+              el(
+                'details',
+                null,
+                el(
+                  'summary',
+                  null,
+                  el('span', { class: 'module-list__check' }, icon('check')),
+                  el('span', { class: 'lesson-group__text' }, el('span', { class: 'lesson-group__title', text: entry.title }), el('span', { class: 'lesson-group__count', text: `Section ${i + 1} · ${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}` })),
+                  icon('arrow-right')
+                ),
+                el('ul', { class: 'lesson-group__list' }, lessons.map((lesson) => el('li', { text: lesson })))
+              )
+            );
+            node.style.setProperty('--i', String(i));
+            return node;
+          })
+        )
+      : null,
+    trophies.length && progress.items_style !== 'list' && progress.items_style !== 'groups'
       ? el('ol', { class: 'trophy-grid', 'aria-label': `Learning paths completed for ${certName}` }, trophies.map((entry) => achievement(entry, 'trophy')))
       : null,
     badgePanel,

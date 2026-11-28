@@ -16,7 +16,7 @@
  * ---------------------------------------------------------------------------
  */
 
-import { renderStory } from './story.js?v=20261128c';
+import { renderStory } from './story.js?v=20261128e';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CHART_JS_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js';
