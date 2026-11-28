@@ -53,38 +53,51 @@
     -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Neutral base */
-  --bg: #f6f7f5;
+  /* Palette: Sky #9AA7C0, Thunder #434F70, Peony #E5A3AD, Plum #4C0C29,
+     Linen #E5E0D1, Olive #83854E, Lemon #EACE94 (deepened where text or
+     data marks need contrast). */
+  --sky: #9aa7c0;
+  --thunder: #434f70;
+  --peony: #e5a3ad;
+  --plum: #4c0c29;
+  --linen: #e5e0d1;
+  --olive: #83854e;
+  --lemon: #eace94;
+
+  /* Neutral base, warmed with Linen */
+  --bg: #fbf8f2;
   --surface: #ffffff;
-  --surface-2: #eceeeb;
-  --ink: #14201f;
-  --ink-2: #44524f;
-  --muted: #5d6b68;
-  --band: #ffffff;
+  --surface-2: #f2ede2;
+  --ink: #241b2f;
+  --ink-2: #4a4358;
+  --muted: #615a6e;
+  --band: rgba(255, 255, 255, 0.62);
   --field-bg: var(--bg);
-  --line: #dfe4e1;
-  --line-strong: #c5cec9;
+  --line: #e5e0d1;
+  --line-strong: #cfc7b3;
 
-  /* The one accent (deep teal) */
-  --accent: #006b60;
-  --accent-hover: #00574e;
+  /* The accent: Plum */
+  --accent: #4c0c29;
+  --accent-hover: #6d1740;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f0ed;
+  --accent-soft: #f9e6ea;
 
-  /* Chart colours: series 1 is the accent hue, series 2 is the supporting data colour */
-  --series-1: #008f80;
-  --series-2: #c46a14;
-  --data-soft: #fbf0df;
-  --data-ink: #8a5300;
+  /* Chart colours: a vivid Thunder blue and a vivid Peony rose (colour-blind checked) */
+  --series-1: #3d57a6;
+  --series-2: #d14d72;
+  --data-soft: #fbf1dc;
+  --data-ink: #a0304f;
 
-  /* The dark "quick view" panel */
-  --panel: #10302e;
-  --panel-ink: #eef5f3;
-  --panel-muted: #a9c4bf;
+  /* Dark panels: deep Thunder */
+  --panel: #2c3350;
+  --panel-ink: #f6f2ea;
+  --panel-muted: #c3c8da;
   --panel-line: rgba(255, 255, 255, 0.16);
+  --panel-hi: var(--lemon);
+  --panel-hi-2: var(--peony);
 
-  --shadow-lift: 0 1px 2px rgba(20, 32, 31, 0.05), 0 14px 32px -16px rgba(20, 32, 31, 0.22);
-  --header-bg: rgba(246, 247, 245, 0.82);
+  --shadow-lift: 0 1px 2px rgba(36, 27, 47, 0.05), 0 14px 32px -16px rgba(76, 12, 41, 0.22);
+  --header-bg: rgba(251, 248, 242, 0.82);
 
   --radius-s: 6px;
   --radius-m: 10px;
@@ -99,33 +112,33 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0d1517;
-  --surface: #141d20;
-  --surface-2: #1b272a;
-  --ink: #e9efed;
-  --ink-2: #c0cbc8;
-  --muted: #93a3a0;
-  --band: #141d20;
-  --line: #233033;
-  --line-strong: #33444a;
+  --bg: #17121f;
+  --surface: #201929;
+  --surface-2: #2a2235;
+  --ink: #f4efe8;
+  --ink-2: #d2cad9;
+  --muted: #a8a0b5;
+  --band: rgba(32, 25, 41, 0.66);
+  --line: #322939;
+  --line-strong: #4a3e56;
 
-  --accent: #4fd1c0;
-  --accent-hover: #74dfd0;
-  --accent-ink: #06211e;
-  --accent-soft: #12302f;
+  --accent: #f0b8c1;
+  --accent-hover: #f7cfd5;
+  --accent-ink: #2a0a18;
+  --accent-soft: #3a1b2c;
 
-  --series-1: #1fa596;
-  --series-2: #c7812a;
-  --data-soft: #2a2113;
-  --data-ink: #e3a64a;
+  --series-1: #7c93da;
+  --series-2: #cf9a36;
+  --data-soft: #2e2618;
+  --data-ink: #eace94;
 
-  --panel: #16282a;
-  --panel-ink: #e9efed;
-  --panel-muted: #9fb4b0;
+  --panel: #262c45;
+  --panel-ink: #f4efe8;
+  --panel-muted: #bcc2d6;
   --panel-line: rgba(255, 255, 255, 0.12);
 
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
-  --header-bg: rgba(13, 21, 23, 0.82);
+  --header-bg: rgba(23, 18, 31, 0.82);
 }
 
 /* 3. Base ----------------------------------------------------------------- */
@@ -706,24 +719,20 @@ a.tag:hover {
   mask-image: radial-gradient(120% 90% at 85% 55%, #000 0%, transparent 70%);
 }
 
-.hero__canvas {
-  position: absolute;
+/* Living-chart background behind the whole home page (js/main.js) */
+.bg-canvas {
+  position: fixed;
   inset: 0;
   z-index: -1;
-  width: 100%;
-  height: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(100% - 9rem), #000 calc(100% - 6rem));
-  mask-image: linear-gradient(to bottom, transparent calc(100% - 9rem), #000 calc(100% - 6rem));
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
 
-/* On wide screens the lines live to the right of the headline, never behind it. */
-@media (min-width: 75rem) {
-  .hero__canvas {
-    left: 60%;
-    width: 40%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 25%, #000 70%);
-    mask-image: linear-gradient(to right, transparent 0%, transparent 25%, #000 70%);
-  }
+.bg-canvas.is-ready {
+  opacity: 1;
 }
 
 .hero__inner {
@@ -866,6 +875,8 @@ a.tag:hover {
 .stats {
   border-block: 1px solid var(--line);
   background: var(--band);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .stats__list {
@@ -930,6 +941,8 @@ a.tag:hover {
 /* A white band. Cards inside it switch to the page colour so they still stand out. */
 .section--tint {
   background: var(--band);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   border-block: 1px solid var(--line);
   --surface: var(--bg);
   --field-bg: var(--band);
@@ -1461,7 +1474,7 @@ a.tag:hover {
 }
 
 .feature:hover .feature__media img {
-  transform: scale(1.025);
+  transform: scale(1.04);
 }
 
 .feature__meta {
@@ -1680,15 +1693,24 @@ a.tag:hover {
 }
 
 .pcard__visual--cover {
+  height: auto;
+  aspect-ratio: 16 / 9;
   padding: 0;
   z-index: 0;
   background: var(--panel);
+  overflow: hidden;
 }
 
 .pcard__visual--cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pcard:hover .pcard__visual--cover img,
+.pcard:focus-within .pcard__visual--cover img {
+  transform: scale(1.045);
 }
 
 .pcard__chart-head {
@@ -3995,7 +4017,7 @@ a.tag:hover {
   .avail-pill,
   .to-top,
   .toast-region,
-  .hero__canvas,
+  .bg-canvas,
   .hero__grid,
   .filters,
   .form {
@@ -4310,7 +4332,7 @@ a.tag:hover {
   80% {
     opacity: 1;
     transform: scale(1.25);
-    background: #e8a94a;
+    background: var(--panel-hi-2);
   }
 }
 
@@ -4335,7 +4357,7 @@ a.tag:hover {
   height: 0.625rem;
   margin-top: -0.3125rem;
   border-radius: 3px;
-  background: #e8a94a;
+  background: var(--panel-hi-2);
   opacity: 0;
   animation: lane-move 2.4s linear infinite;
   animation-delay: var(--d, 0s);
@@ -4363,9 +4385,9 @@ a.tag:hover {
   place-items: center;
   width: clamp(3.5rem, 12cqi, 5rem);
   aspect-ratio: 1;
-  border: 2px solid #5fd3c4;
+  border: 2px solid var(--panel-hi);
   border-radius: 50%;
-  color: #5fd3c4;
+  color: var(--panel-hi);
   animation: lake-glow 2.4s ease-in-out infinite;
 }
 
@@ -4376,7 +4398,7 @@ a.tag:hover {
 
 @keyframes lake-glow {
   50% {
-    box-shadow: 0 0 0 0.5rem rgba(95, 211, 196, 0.12);
+    box-shadow: 0 0 0 0.5rem rgba(234, 206, 148, 0.16);
   }
 }
 
@@ -4611,7 +4633,7 @@ a.tag:hover {
 }
 
 .flow__guard-label .story-icon {
-  color: #5fd3c4;
+  color: var(--panel-hi);
 }
 
 .flow__guard-list {
@@ -4636,7 +4658,7 @@ a.tag:hover {
 }
 
 .flow__guard-list .story-icon {
-  color: #e8a94a;
+  color: var(--panel-hi-2);
 }
 
 .flow__panel {
@@ -5334,7 +5356,7 @@ a.tag:hover {
   gap: 0.375rem;
   padding: 0.375rem 0.75rem;
   border-radius: 999px;
-  background: rgba(16, 48, 46, 0.88);
+  background: rgba(36, 27, 47, 0.88);
   color: #ffffff;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -5379,21 +5401,21 @@ a.tag:hover {
 
 /* Story blocks: cards, WBS tree, balanced scorecard, roadmap */
 .story {
-  --wbs-1: #2b6cb0;
-  --wbs-2: #007066;
-  --wbs-3: #7b4fd6;
-  --wbs-4: #a3550c;
-  --wbs-5: #26763a;
-  --wbs-6: #5b6b78;
+  --wbs-1: #3d57a6;
+  --wbs-2: #a0304f;
+  --wbs-3: #6b4c8a;
+  --wbs-4: #8a6410;
+  --wbs-5: #5f6230;
+  --wbs-6: #4a5168;
 }
 
 [data-theme="dark"] .story {
-  --wbs-1: #6aa7e8;
-  --wbs-2: #3cc4b4;
-  --wbs-3: #a98cf0;
-  --wbs-4: #e09a4f;
-  --wbs-5: #6cc483;
-  --wbs-6: #9fb0bd;
+  --wbs-1: #8fa3e0;
+  --wbs-2: #f0a3b4;
+  --wbs-3: #b9a0dc;
+  --wbs-4: #eace94;
+  --wbs-5: #c4c788;
+  --wbs-6: #b3bbcf;
 }
 
 .scards__list {
@@ -5495,7 +5517,7 @@ html:not(.js) .scard::after {
 }
 
 .wbs__root .wbs__code {
-  color: #5fd3c4;
+  color: var(--panel-hi);
 }
 
 .wbs__branches {
@@ -5611,7 +5633,7 @@ html:not(.js) .scard::after {
   margin: 0 0 0.375rem;
   font-size: 1.125rem;
   font-weight: 800;
-  color: #5fd3c4;
+  color: var(--panel-hi);
 }
 
 .bsc__vision-text {
@@ -5904,4 +5926,9 @@ html:not(.js) .scard::after {
   border-style: solid;
   border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
   background: var(--accent-soft);
+}
+
+/* A tool with no projects yet: shown, but not clickable */
+.skill-chip.is-static {
+  cursor: default;
 }

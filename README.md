@@ -431,7 +431,7 @@ You can move the site to your own address, such as `www.fathimamufliha.com`, at 
 
 ### Change the colours
 
-Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. To change the accent from teal to another colour, edit `--accent`, `--accent-hover`, `--accent-soft` and `--series-1` in both blocks. Check your choice with a contrast checker such as https://webaim.org/resources/contrastchecker/: body text needs a ratio of at least 4.5 to 1.
+Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. The palette is Sky #9AA7C0, Thunder #434F70, Peony #E5A3AD, Plum #4C0C29, Linen #E5E0D1, Olive #83854E and Lemon #EACE94; Plum is the accent, and the chart colours (`--series-1`, `--series-2`) are deeper versions of Thunder and Peony so they stay readable and colour-blind safe. To change the accent, edit `--accent`, `--accent-hover`, `--accent-soft` and `--series-1` in both blocks. The home page background animation (`initBackground` in `js/main.js`) and the story blocks read these variables, so they follow automatically. Check your choice with a contrast checker such as https://webaim.org/resources/contrastchecker/: body text needs a ratio of at least 4.5 to 1.
 
 ### Social preview image
 

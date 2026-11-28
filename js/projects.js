@@ -701,7 +701,8 @@ function coverImage(project, { eager = false } = {}) {
 
 function cardVisual(project) {
   const cover = () => el('div', { class: 'pcard__visual pcard__visual--cover' }, coverImage(project));
-  if (!hasChart(project)) return cover();
+  // The poster cover comes first; the mini chart is only used when there is no cover.
+  if (safeUrl(project.cover_image) || !hasChart(project)) return cover();
 
   const spec = project.chart;
   const canvas = el('canvas', { role: 'img', 'aria-label': chartSummary(spec) });

@@ -22,7 +22,7 @@
         "note": "A fictional Canadian retailer described in the assignment brief: 50 stores, about 500 MB of point-of-sale CSV files a day, about 550 GB over three years. This project is a design and cost plan; it was not deployed."
       },
       "cover_image": "assets/img/projects/retailco-aws-analytics-architecture.webp",
-      "cover_alt": "Fifty store dots feeding a numbered pipeline inside a dashed Canada region frame, ending in a dashboard",
+      "cover_alt": "Cover: 550 GB of sales data for CA$349 a month. A data pipeline from 50 stores to a dashboard, with a budget gauge.",
       "hide_cover": true,
       "featured": true,
       "github_url": "",
@@ -522,7 +522,7 @@
         "note": "Five files in five formats: customers (CSV), products and resellers (Excel), territories (JSON) and sales orders (Access database). 121,253 order lines from July 2023 to June 2026; the fiscal year runs July to June."
       },
       "cover_image": "assets/img/projects/rocky-mountain-bikes-power-bi.webp",
-      "cover_alt": "Three rising fiscal-year columns split into reseller and online sales, with a monthly sales line above",
+      "cover_alt": "Cover: 73% of sales, 8% of profit. Two bars compare resellers’ share of sales with their share of profit.",
       "hide_cover": true,
       "featured": true,
       "github_url": "",
@@ -1067,7 +1067,7 @@
         "note": "A fictional chain of 12 coffee shops supplied for the course: location type, floor size, staff, daily customers, average spend per customer, monthly revenue and customer satisfaction. 12 rows and 8 columns, with no missing values."
       },
       "cover_image": "assets/img/projects/corner-cup-store-performance.webp",
-      "cover_alt": "Scatter plot of the 12 shops with a rising regression line",
+      "cover_alt": "Cover: Why do some coffee shops earn 4 times more? A scatter plot of shops with a rising trend line.",
       "hide_cover": true,
       "featured": true,
       "github_url": "",
@@ -1614,7 +1614,7 @@
         "note": "A course project proposal built on RBC's public 2025 Strategic Update. It is a planning exercise; it is not affiliated with, commissioned by or endorsed by RBC."
       },
       "cover_image": "assets/img/projects/ai-credit-risk-monitoring-project-plan.webp",
-      "cover_alt": "A work breakdown structure with six coloured branches and a progress bar about two-thirds full",
+      "cover_alt": "Cover: Spot risky loans before they go bad. A risk line rising past an alert threshold.",
       "hide_cover": true,
       "featured": false,
       "github_url": "",
@@ -2145,7 +2145,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Your Monday KPIs, in one screen. Dashboard tiles with a bar chart."
     },
     {
       "id": "customer-churn-analysis",
@@ -2237,7 +2238,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Who is about to leave? A grid of customer icons, some fading away."
     },
     {
       "id": "marketing-campaign-roi",
@@ -2347,7 +2349,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Did the ad really work? Two bars compare a test group and a control group."
     },
     {
       "id": "stock-portfolio-tracker",
@@ -2453,7 +2456,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Return vs risk in one view. A rising portfolio line with a shaded risk band."
     },
     {
       "id": "ttc-bus-delays",
@@ -2549,7 +2553,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: When are Toronto buses late? A heatmap of delays by hour and day."
     },
     {
       "id": "hr-attrition-analytics",
@@ -2638,7 +2643,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Who is leaving, and why? Bars of attrition by team with one team highlighted."
     },
     {
       "id": "delivery-performance",
@@ -2737,7 +2743,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: Where do deliveries get stuck? A route with on-time stops and delayed stops."
     },
     {
       "id": "ecommerce-database-design",
@@ -2812,7 +2819,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: 10 business questions, 1 clean database. Linked database tables."
     },
     {
       "id": "aws-data-pipeline",
@@ -2906,7 +2914,8 @@
       ],
       "improvements": [
         "TODO: what you would do differently or add with more time."
-      ]
+      ],
+      "cover_alt": "Cover: From raw files to a dashboard, end to end. A pipeline of four stages."
     }
   ]
 }

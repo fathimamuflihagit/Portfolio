@@ -57,7 +57,7 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0d1517' : '#f6f7f5');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#17121f' : '#fbf8f2');
     if (save) {
       try {
         localStorage.setItem('theme', theme);
@@ -412,9 +412,10 @@ function renderSkills(site, projects, grid) {
       const holder = el('span', { class: `skill-chip__icon${monogram.length > 2 ? ' is-long' : ''}`, 'aria-hidden': 'true', text: monogram });
       if (tool.icon) loadSkillIcon(holder, tool.icon);
       const noun = count === 1 ? 'project' : 'projects';
+      // A tool with no projects yet is shown, but is not a filter button.
       const chip = el(
-        'button',
-        {
+        count ? 'button' : 'div',
+        count ? {
           class: 'skill-chip',
           type: 'button',
           'aria-pressed': 'false',
@@ -425,11 +426,11 @@ function renderSkills(site, projects, grid) {
             const target = $('#projects');
             if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
           },
-        },
+        } : { class: 'skill-chip is-static', 'data-tool': tool.name },
         el('span', { class: 'skill-chip__tile' }, holder),
         el('span', { class: 'skill-chip__text' }, el('span', { class: 'skill-chip__name', text: tool.name }), isTodo(tool.detail) ? null : el('span', { class: 'skill-chip__detail', text: tool.detail })),
-        el('span', { class: 'skill-chip__count', text: `${count} ${noun}` }),
-        el('span', { class: 'sr-only', text: `. Show ${count === 1 ? 'it' : 'them'}.` })
+        el('span', { class: 'skill-chip__count', text: count ? `${count} ${noun}` : 'Coursework' }),
+        count ? el('span', { class: 'sr-only', text: `. Show ${count === 1 ? 'it' : 'them'}.` }) : null
       );
       // Brand colours come from site.json ("color" for the tile, "ink" for the logo or letters).
       if (isHexColor(tool.color)) chip.style.setProperty('--brand', tool.color.trim());
@@ -452,7 +453,9 @@ function renderSkills(site, projects, grid) {
   }
 
   document.addEventListener('filters:change', (event) => {
-    chips.forEach((chip, name) => chip.setAttribute('aria-pressed', String(event.detail.tool === name)));
+    chips.forEach((chip, name) => {
+      if (chip.tagName === 'BUTTON') chip.setAttribute('aria-pressed', String(event.detail.tool === name));
+    });
   });
 
   // The chips arrive one after another the first time the section comes into view.
@@ -1072,92 +1075,155 @@ function initNavSpy() {
 }
 
 /**
- * Hero background: three slow, flowing chart lines drawn on a canvas.
- * It pauses when off screen or in a background tab, and draws a single
- * still frame for visitors who prefer reduced motion.
+ * Page background: a slow "living chart" behind the whole home page.
+ * Soft colour glows, flowing trend lines and drifting data points, all in the
+ * site palette. The lines drift with scrolling and the points ease away from
+ * the pointer. It pauses in background tabs, caps at about 30 frames a
+ * second, and draws one still frame for visitors who prefer reduced motion.
  */
-function initHeroCanvas() {
-  const canvas = $('#hero-canvas');
+function initBackground() {
+  const canvas = $('#bg-canvas');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const reduced = prefersReducedMotion();
-  const lines = [
-    { token: '--series-1', base: 0.5, amp: 0.085, speed: 1, phase: 0.4, width: 2, alpha: 0.95 },
-    { token: '--series-2', base: 0.63, amp: 0.07, speed: 0.75, phase: 2.6, width: 2, alpha: 0.9 },
-    { token: '--line-strong', base: 0.76, amp: 0.06, speed: 0.55, phase: 4.4, width: 1.5, alpha: 1 },
+  const lineSpecs = [
+    { token: '--series-1', base: 0.3, amp: 0.05, speed: 1, phase: 0.4, width: 2.2, alpha: 0.55, rise: 0.12 },
+    { token: '--series-2', base: 0.52, amp: 0.06, speed: 0.8, phase: 2.6, width: 2.2, alpha: 0.5, rise: 0.16 },
+    { token: '--lemon', base: 0.72, amp: 0.05, speed: 0.6, phase: 4.4, width: 2, alpha: 0.75, rise: 0.1 },
+    { token: '--sky', base: 0.88, amp: 0.04, speed: 0.5, phase: 1.3, width: 1.6, alpha: 0.6, rise: 0.08 },
   ];
+  const glowSpecs = [
+    { token: '--peony', x: 0.85, y: 0.18, r: 0.42, sx: 0.05, sy: 0.04, alpha: 0.28 },
+    { token: '--sky', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
+    { token: '--lemon', x: 0.55, y: 0.95, r: 0.38, sx: 0.06, sy: 0.03, alpha: 0.24 },
+  ];
+  const pointTokens = ['--series-1', '--series-2', '--olive', '--peony', '--thunder'];
   let width = 0;
   let height = 0;
-  let colors = [];
-  let surface = '#fff';
-  let visible = true;
+  let colors = {};
+  let points = [];
+  let pointer = { x: -9999, y: -9999 };
   let frame = 0;
+  let last = 0;
 
   const readColors = () => {
-    const styles = getComputedStyle(canvas);
-    colors = lines.map((line) => styles.getPropertyValue(line.token).trim());
-    surface = styles.getPropertyValue('--bg').trim();
+    const styles = getComputedStyle(document.documentElement);
+    const tokens = new Set([...lineSpecs.map((l) => l.token), ...glowSpecs.map((g) => g.token), ...pointTokens]);
+    colors = {};
+    tokens.forEach((token) => (colors[token] = styles.getPropertyValue(token).trim() || '#888'));
+  };
+
+  const makePoints = () => {
+    const count = Math.round(Math.min(60, Math.max(22, (width * height) / 26000)));
+    points = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.14,
+      r: 2 + Math.random() * 3.2,
+      token: pointTokens[i % pointTokens.length],
+      ox: 0,
+      oy: 0,
+    }));
   };
 
   const resize = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    makePoints();
   };
 
-  const wide = window.matchMedia('(min-width: 75rem)');
-  // y position in pixels of a line at horizontal position x (0 to 1) and time t (seconds)
-  const yAt = (line, index, x, t) => {
-    const drift = t * 0.07 * line.speed;
-    const wave = Math.sin(x * 4.2 + line.phase + drift * 6) * 0.55 + Math.sin(x * 9.5 + line.phase * 1.7 - drift * 9) * 0.22 + Math.sin(x * 2.1 + drift * 4) * 0.3;
-    // Wide screens: a rising panel beside the headline.
-    if (wide.matches) return (line.base + line.amp * wave - x * 0.22) * height;
-    // Smaller screens: a low band under the content.
-    return height - 92 + index * 26 + 13 * wave - x * 18;
+  const hexA = (hex, alpha) => {
+    const h = hex.replace('#', '');
+    if (h.length !== 6) return hex;
+    const n = parseInt(h, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
   };
 
   const draw = (time) => {
     const t = time / 1000;
+    const scroll = window.scrollY || 0;
+    const dark = document.documentElement.dataset.theme === 'dark';
     ctx.clearRect(0, 0, width, height);
-    const endX = 0.965;
-    lines.forEach((line, index) => {
+
+    // 1. Soft colour glows
+    glowSpecs.forEach((g, i) => {
+      const cx = (g.x + Math.sin(t * 0.09 + i * 2) * g.sx) * width;
+      const cy = (g.y + Math.cos(t * 0.07 + i) * g.sy) * height - (scroll * 0.05) % height;
+      const r = g.r * Math.max(width, height);
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      grad.addColorStop(0, hexA(colors[g.token], g.alpha * (dark ? 0.55 : 1)));
+      grad.addColorStop(1, hexA(colors[g.token], 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+    });
+
+    // 2. Flowing trend lines, drifting slowly with the scroll position
+    const shift = (scroll * 0.12) % (height * 0.4);
+    lineSpecs.forEach((line, index) => {
+      const yAt = (x) => {
+        const drift = t * 0.06 * line.speed;
+        const wave = Math.sin(x * 3.6 + line.phase + drift * 6) * 0.55 + Math.sin(x * 8.5 + line.phase * 1.7 - drift * 8) * 0.2 + Math.sin(x * 1.8 + drift * 3) * 0.3;
+        return ((line.base + line.amp * wave - x * line.rise) * height - shift + height) % (height * 1.15) - height * 0.05;
+      };
       ctx.beginPath();
-      for (let px = 0; px <= width * endX; px += 6) {
-        const x = px / width;
-        const y = yAt(line, index, x, t);
-        if (px === 0) ctx.moveTo(px, y);
+      for (let px = -10; px <= width + 10; px += 8) {
+        const y = yAt(px / width);
+        if (px === -10) ctx.moveTo(px, y);
         else ctx.lineTo(px, y);
       }
-      ctx.globalAlpha = line.alpha;
+      ctx.globalAlpha = line.alpha * (dark ? 0.8 : 1);
       ctx.lineWidth = line.width;
       ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = colors[index];
+      ctx.strokeStyle = colors[line.token];
       ctx.stroke();
+      // a marker that travels along the line
+      const mx = ((t * 0.035 * line.speed + index * 0.27) % 1) * width;
+      const my = yAt(mx / width);
+      ctx.globalAlpha = Math.min(1, line.alpha + 0.3);
+      ctx.beginPath();
+      ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = colors[line.token];
+      ctx.fill();
+    });
 
-      if (index < 2) {
-        const x = width * endX;
-        const y = yAt(line, index, endX, t);
-        ctx.beginPath();
-        ctx.arc(x, y, 6, 0, Math.PI * 2);
-        ctx.fillStyle = surface;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = colors[index];
-        ctx.fill();
+    // 3. Drifting data points that ease away from the pointer
+    points.forEach((p) => {
+      if (!reduced) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const d2 = dx * dx + dy * dy;
+        const push = d2 < 14400 ? (1 - d2 / 14400) * 26 : 0;
+        const d = Math.sqrt(d2) || 1;
+        p.ox += ((dx / d) * push - p.ox) * 0.08;
+        p.oy += ((dy / d) * push - p.oy) * 0.08;
       }
+      ctx.globalAlpha = dark ? 0.55 : 0.5;
+      ctx.beginPath();
+      ctx.arc(p.x + p.ox, p.y + p.oy, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = colors[p.token];
+      ctx.fill();
     });
     ctx.globalAlpha = 1;
   };
 
   const loop = (time) => {
     frame = 0;
-    if (!visible || document.hidden) return;
-    draw(time);
+    if (document.hidden) return;
+    if (time - last > 32) {
+      last = time;
+      draw(time);
+    }
     frame = window.requestAnimationFrame(loop);
   };
   const start = () => {
@@ -1168,19 +1234,17 @@ function initHeroCanvas() {
   readColors();
   resize();
   start();
+  canvas.classList.add('is-ready');
 
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
-      resize();
-      if (reduced) draw(0);
-    }).observe(canvas);
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-    }).observe(canvas);
-  }
+  window.addEventListener('resize', () => {
+    resize();
+    if (reduced) draw(0);
+  });
+  window.addEventListener('pointermove', (event) => {
+    pointer = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => (pointer = { x: -9999, y: -9999 }));
+  if (reduced) window.addEventListener('scroll', () => draw(0), { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) start();
   });
@@ -1230,7 +1294,7 @@ function initHome(data) {
   renderContact(site, projects);
   injectPersonSchema(site, projects);
   initNavSpy();
-  initHeroCanvas();
+  initBackground();
 
   // The page was empty when the browser first looked for the #anchor, so jump again now.
   const hash = window.location.hash;
