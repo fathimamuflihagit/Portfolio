@@ -51,7 +51,7 @@
     "faculty": "Pilon School of Business",
     "campus": "Hazel McCallion Campus, Mississauga",
     "status": "Semester 1 student",
-    "expected_graduation": "April 2027"
+    "expected_graduation": "September 2027"
   },
   "_stats_help": "Each stat is counted from your data, so it stays honest. Sources you can use: projects_active (In progress + Completed), projects_completed, projects_total, tools, datasets, courses_current, courses_completed, certifications_earned. To type a number yourself, replace \"source\" with \"value\": 5.",
   "stats": [
@@ -106,7 +106,7 @@
     }
   },
   "recruiter": {
-    "summary": "Graduate certificate student in Applied Data Analytics and Visualization at Sheridan College, expected to finish in April 2027 and looking for a co-op or internship from May 2027. Beginner-level, hands-on experience with Excel, SQL, Python, R, Power BI and Tableau, shown through portfolio projects on public datasets across BI, marketing, finance and operations.",
+    "summary": "Graduate certificate student in Applied Data Analytics and Visualization at Sheridan College, looking for a co-op or internship from May to August 2027, with graduation expected in September 2027. Beginner-level, hands-on experience with Excel, SQL, Python, R, Power BI and Tableau, shown through portfolio projects on public datasets across BI, marketing, finance and operations.",
     "top_skills": [
       "Excel",
       "SQL (MySQL)",
@@ -258,7 +258,7 @@
     "_help": "Dates use the format YYYY-MM. The chart draws itself from these dates.",
     "axis": {
       "start": "2026-09",
-      "end": "2027-08"
+      "end": "2027-09"
     },
     "phases": [
       {
@@ -343,8 +343,8 @@
     "milestones": [
       {
         "title": "Expected graduation",
-        "date": "2027-04",
-        "label": "April 2027"
+        "date": "2027-09",
+        "label": "September 2027"
       }
     ]
   },

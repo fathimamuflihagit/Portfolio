@@ -57,7 +57,7 @@ The site was written to be honest about where you are. Nothing on it claims a re
 
 Tip: search the two JSON files for `TODO` to find everything that is still a placeholder.
 
-One thing to check: the timeline shows Semester 1, Semester 2, expected graduation (April 2027), then co-op from May 2027, in date order. If your program counts the co-op term before graduation, change the dates under `journey` in `data/site.json`.
+The timeline shows Semester 1, Semester 2, the co-op term (May to August 2027), then expected graduation (September 2027), in date order. To change any date, edit `journey` in `data/site.json`.
 
 ---
 
