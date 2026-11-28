@@ -1076,9 +1076,9 @@ function initNavSpy() {
 
 /**
  * Page background: a slow "living chart" behind the whole home page.
- * Soft colour glows, flowing trend lines and drifting data points, all in the
- * site palette. The lines drift with scrolling and the points ease away from
- * the pointer. It pauses in background tabs, caps at about 30 frames a
+ * Soft colour glows, two faint trend lines and a few small analyst charts
+ * (donut, pie, bars, sparkline, scatter, gauge) kept to the page edges. Shapes
+ * drift past as the page scrolls. It pauses in background tabs, caps at about 30 frames a
  * second, and draws one still frame for visitors who prefer reduced motion.
  */
 function initBackground() {
@@ -1087,11 +1087,9 @@ function initBackground() {
   const ctx = canvas.getContext('2d');
   const reduced = prefersReducedMotion();
   const lineSpecs = [
-    { token: '--series-1', base: 0.3, amp: 0.05, speed: 1, phase: 0.4, width: 2.2, alpha: 0.55, rise: 0.12 },
-    { token: '--series-2', base: 0.52, amp: 0.06, speed: 0.8, phase: 2.6, width: 2.2, alpha: 0.5, rise: 0.16 },
-    { token: '--lemon', base: 0.72, amp: 0.05, speed: 0.6, phase: 4.4, width: 2, alpha: 0.75, rise: 0.1 },
-    { token: '--sky', base: 0.88, amp: 0.04, speed: 0.5, phase: 1.3, width: 1.6, alpha: 0.6, rise: 0.08 },
-  ];
+    { token: '--series-1', base: 0.42, amp: 0.05, speed: 1, phase: 0.4, width: 1.6, alpha: 0.3, rise: 0.12 },
+    { token: '--series-2', base: 0.74, amp: 0.05, speed: 0.7, phase: 2.6, width: 1.6, alpha: 0.28, rise: 0.14 },
+  ]
   const glowSpecs = [
     { token: '--peony', x: 0.85, y: 0.18, r: 0.42, sx: 0.05, sy: 0.04, alpha: 0.28 },
     { token: '--sky', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
@@ -1101,8 +1099,6 @@ function initBackground() {
   let width = 0;
   let height = 0;
   let colors = {};
-  let points = [];
-  let pointer = { x: -9999, y: -9999 };
   let frame = 0;
   let last = 0;
 
@@ -1110,15 +1106,15 @@ function initBackground() {
   // x and y are fractions of the screen; y is spread over 2 screens so shapes
   // pass by as the page scrolls.
   const GLYPH_LAYOUT = [
-    ['donut', 0.86, 0.16, 120], ['bars', 0.045, 0.3, 96], ['line', 0.74, 0.62, 170], ['scatter', 0.2, 0.86, 130],
-    ['pie', 0.93, 0.95, 100], ['gauge', 0.5, 1.12, 120], ['bars', 0.88, 1.36, 110], ['line', 0.1, 1.5, 160],
-    ['donut', 0.36, 1.72, 100], ['scatter', 0.66, 1.88, 120], ['pie', 0.04, 1.04, 90], ['gauge', 0.95, 0.42, 90],
-  ];
+    ['donut', 0.92, 0.2, 110], ['bars', 0.05, 0.62, 90], ['line', 0.91, 0.78, 130], ['scatter', 0.06, 1.15, 100],
+    ['pie', 0.93, 1.4, 90], ['gauge', 0.06, 1.7, 96], ['bars', 0.92, 1.95, 90], ['line', 0.07, 0.1, 120],
+  ]
   let glyphs = [];
   const makeGlyphs = () => {
     const small = width < 720;
-    const layout = small ? GLYPH_LAYOUT.filter((_, i) => i % 2 === 0) : GLYPH_LAYOUT;
-    glyphs = layout.map(([type, x, y, size], i) => ({ type, x, y, size: size * (small ? 0.7 : 1), phase: i * 1.37, float: 0.6 + (i % 3) * 0.25 }));
+    // Small screens have no side margins: fewer, smaller shapes tucked to the right edge.
+    const layout = small ? GLYPH_LAYOUT.filter((_, i) => i % 2 === 0).map(([type, , y, size]) => [type, 0.9, y, size]) : GLYPH_LAYOUT;
+    glyphs = layout.map(([type, x, y, size], i) => ({ type, x, y, size: size * (small ? 0.6 : 1), phase: i * 1.37, float: 0.6 + (i % 3) * 0.25 }));
   };
 
   const readColors = () => {
@@ -1128,19 +1124,6 @@ function initBackground() {
     tokens.forEach((token) => (colors[token] = styles.getPropertyValue(token).trim() || '#888'));
   };
 
-  const makePoints = () => {
-    const count = Math.round(Math.min(34, Math.max(14, (width * height) / 42000)));
-    points = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: (Math.random() - 0.5) * 0.14,
-      r: 2 + Math.random() * 3.2,
-      token: pointTokens[i % pointTokens.length],
-      ox: 0,
-      oy: 0,
-    }));
-  };
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1149,7 +1132,6 @@ function initBackground() {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    makePoints();
     makeGlyphs();
   };
 
@@ -1330,10 +1312,13 @@ function initBackground() {
         return ((line.base + line.amp * wave - x * line.rise) * height - shift + height) % (height * 1.15) - height * 0.05;
       };
       ctx.beginPath();
+      let prev = null;
       for (let px = -10; px <= width + 10; px += 8) {
         const y = yAt(px / width);
-        if (px === -10) ctx.moveTo(px, y);
+        // Where the line wraps from the bottom of the screen to the top, start a new segment.
+        if (prev === null || Math.abs(y - prev) > height * 0.3) ctx.moveTo(px, y);
         else ctx.lineTo(px, y);
+        prev = y;
       }
       ctx.globalAlpha = line.alpha * (dark ? 0.8 : 1);
       ctx.lineWidth = line.width;
@@ -1341,11 +1326,12 @@ function initBackground() {
       ctx.strokeStyle = colors[line.token];
       ctx.stroke();
       // a marker that travels along the line
-      const mx = ((t * 0.035 * line.speed + index * 0.27) % 1) * width;
+      if (index > 0) return;
+      const mx = ((t * 0.03 * line.speed) % 1) * width;
       const my = yAt(mx / width);
-      ctx.globalAlpha = Math.min(1, line.alpha + 0.3);
+      ctx.globalAlpha = 0.55;
       ctx.beginPath();
-      ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+      ctx.arc(mx, my, 3.5, 0, Math.PI * 2);
       ctx.fillStyle = colors[line.token];
       ctx.fill();
     });
@@ -1357,34 +1343,11 @@ function initBackground() {
       const cy = (((raw + g.size) % span) + span) % span - g.size;
       if (cy < -g.size || cy > height + g.size) return;
       const cx = g.x * width + Math.cos(t * 0.2 + g.phase) * 8;
-      ctx.globalAlpha = dark ? 0.34 : 0.3;
+      ctx.globalAlpha = (dark ? 0.3 : 0.26) * (width < 720 ? 0.7 : 1);
       drawGlyph(g, reduced ? 2 : t, cx, cy);
     });
     ctx.globalAlpha = 1;
 
-    // 4. Drifting data points that ease away from the pointer
-    points.forEach((p) => {
-      if (!reduced) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const d2 = dx * dx + dy * dy;
-        const push = d2 < 14400 ? (1 - d2 / 14400) * 26 : 0;
-        const d = Math.sqrt(d2) || 1;
-        p.ox += ((dx / d) * push - p.ox) * 0.08;
-        p.oy += ((dy / d) * push - p.oy) * 0.08;
-      }
-      ctx.globalAlpha = dark ? 0.55 : 0.5;
-      ctx.beginPath();
-      ctx.arc(p.x + p.ox, p.y + p.oy, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = colors[p.token];
-      ctx.fill();
-    });
     ctx.globalAlpha = 1;
   };
 
@@ -1411,10 +1374,6 @@ function initBackground() {
     resize();
     if (reduced) draw(0);
   });
-  window.addEventListener('pointermove', (event) => {
-    pointer = { x: event.clientX, y: event.clientY };
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => (pointer = { x: -9999, y: -9999 }));
   if (reduced) window.addEventListener('scroll', () => draw(0), { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) start();

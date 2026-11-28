@@ -714,7 +714,7 @@ a.tag:hover {
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 4rem 4rem;
   background-position: center;
-  opacity: 0.7;
+  opacity: 0.35;
   -webkit-mask-image: radial-gradient(120% 90% at 85% 55%, #000 0%, transparent 70%);
   mask-image: radial-gradient(120% 90% at 85% 55%, #000 0%, transparent 70%);
 }
