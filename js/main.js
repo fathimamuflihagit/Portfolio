@@ -1097,7 +1097,7 @@ function initBackground() {
     { token: '--sky', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
     { token: '--lemon', x: 0.55, y: 0.95, r: 0.38, sx: 0.06, sy: 0.03, alpha: 0.24 },
   ];
-  const pointTokens = ['--series-1', '--series-2', '--olive', '--peony', '--thunder'];
+  const pointTokens = ['--series-1', '--series-2', '--olive', '--peony', '--thunder', '--lemon', '--sky', '--plum'];
   let width = 0;
   let height = 0;
   let colors = {};
@@ -1105,6 +1105,21 @@ function initBackground() {
   let pointer = { x: -9999, y: -9999 };
   let frame = 0;
   let last = 0;
+
+  // Floating chart shapes: the everyday visuals of an analyst's job.
+  // x and y are fractions of the screen; y is spread over 2 screens so shapes
+  // pass by as the page scrolls.
+  const GLYPH_LAYOUT = [
+    ['donut', 0.86, 0.16, 120], ['bars', 0.045, 0.3, 96], ['line', 0.74, 0.62, 170], ['scatter', 0.2, 0.86, 130],
+    ['pie', 0.93, 0.95, 100], ['gauge', 0.5, 1.12, 120], ['bars', 0.88, 1.36, 110], ['line', 0.1, 1.5, 160],
+    ['donut', 0.36, 1.72, 100], ['scatter', 0.66, 1.88, 120], ['pie', 0.04, 1.04, 90], ['gauge', 0.95, 0.42, 90],
+  ];
+  let glyphs = [];
+  const makeGlyphs = () => {
+    const small = width < 720;
+    const layout = small ? GLYPH_LAYOUT.filter((_, i) => i % 2 === 0) : GLYPH_LAYOUT;
+    glyphs = layout.map(([type, x, y, size], i) => ({ type, x, y, size: size * (small ? 0.7 : 1), phase: i * 1.37, float: 0.6 + (i % 3) * 0.25 }));
+  };
 
   const readColors = () => {
     const styles = getComputedStyle(document.documentElement);
@@ -1114,7 +1129,7 @@ function initBackground() {
   };
 
   const makePoints = () => {
-    const count = Math.round(Math.min(60, Math.max(22, (width * height) / 26000)));
+    const count = Math.round(Math.min(34, Math.max(14, (width * height) / 42000)));
     points = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -1135,6 +1150,7 @@ function initBackground() {
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     makePoints();
+    makeGlyphs();
   };
 
   const hexA = (hex, alpha) => {
@@ -1142,6 +1158,149 @@ function initBackground() {
     if (h.length !== 6) return hex;
     const n = parseInt(h, 16);
     return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+  };
+
+  const wave = (t, speed, phase) => 0.5 + 0.5 * Math.sin(t * speed + phase);
+
+  const drawGlyph = (g, t, cx, cy) => {
+    const r = g.size / 2;
+    const c1 = colors['--series-1'];
+    const c2 = colors['--series-2'];
+    const c3 = colors['--lemon'];
+    const c4 = colors['--olive'];
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (g.type === 'donut' || g.type === 'pie') {
+      // segments that breathe and slowly rotate
+      const a = 0.32 + 0.14 * wave(t, 0.5, g.phase);
+      const b = 0.26 + 0.1 * wave(t, 0.4, g.phase + 2);
+      const parts = [a, b, 0.2, 1 - a - b - 0.2];
+      const cols = [c1, c2, c3, c4];
+      let start = t * 0.15 + g.phase;
+      parts.forEach((part, i) => {
+        const end = start + part * Math.PI * 2;
+        ctx.beginPath();
+        if (g.type === 'pie') {
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, start + 0.03, end - 0.03);
+          ctx.closePath();
+          ctx.fillStyle = cols[i];
+          ctx.fill();
+        } else {
+          ctx.arc(cx, cy, r * 0.78, start + 0.05, end - 0.05);
+          ctx.lineWidth = r * 0.34;
+          ctx.lineCap = 'butt';
+          ctx.strokeStyle = cols[i];
+          ctx.stroke();
+        }
+        start = end;
+      });
+      return;
+    }
+    if (g.type === 'bars') {
+      // bars that grow and settle, with a baseline
+      const n = 5;
+      const bw = (g.size / n) * 0.62;
+      const gap = (g.size / n) * 0.38;
+      const base = cy + r;
+      ctx.fillStyle = c1;
+      for (let i = 0; i < n; i++) {
+        const h = g.size * (0.25 + 0.65 * wave(t, 0.6 + i * 0.07, g.phase + i * 0.9));
+        const x = cx - r + i * (bw + gap);
+        ctx.fillStyle = i === n - 1 ? c2 : c1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, base - h, bw, h, [4, 4, 0, 0]);
+        else ctx.rect(x, base - h, bw, h);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.moveTo(cx - r - 4, base);
+      ctx.lineTo(cx + r + 4, base);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = colors['--thunder'];
+      ctx.stroke();
+      return;
+    }
+    if (g.type === 'line') {
+      // a sparkline that draws itself, with a soft area and a dashed trend line
+      const progress = ((t * 0.12 + g.phase) % 1.25) / 1;
+      const shown = Math.min(1, progress);
+      const pts = [];
+      for (let i = 0; i <= 12; i++) {
+        const x = i / 12;
+        const y = 0.75 - x * 0.5 + 0.12 * Math.sin(i * 1.7 + g.phase) + 0.06 * Math.sin(i * 3.1);
+        pts.push([cx - r + x * g.size, cy - r + y * g.size * 0.7]);
+      }
+      const upto = Math.max(1, Math.floor(shown * 12));
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], cy + r * 0.45);
+      for (let i = 0; i <= upto; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.lineTo(pts[upto][0], cy + r * 0.45);
+      ctx.closePath();
+      ctx.fillStyle = hexA(c2, 0.22);
+      ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i <= upto; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, pts[i][0], pts[i][1]);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = c2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(pts[upto][0], pts[upto][1], 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = c2;
+      ctx.fill();
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1] + 4);
+      ctx.lineTo(pts[12][0], pts[12][1] - 4);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = c1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      return;
+    }
+    if (g.type === 'scatter') {
+      // points jitter around a regression line
+      ctx.beginPath();
+      ctx.moveTo(cx - r, cy + r * 0.7);
+      ctx.lineTo(cx + r, cy - r * 0.7);
+      ctx.setLineDash([5, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = colors['--plum'];
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0; i < 11; i++) {
+        const x = (i / 10) * 2 - 1;
+        const jitter = Math.sin(i * 2.3 + g.phase) * 0.28 + Math.sin(t * 0.8 + i) * 0.06;
+        const px = cx + x * r;
+        const py = cy - x * r * 0.7 + jitter * r;
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = i % 3 === 0 ? c2 : c1;
+        ctx.fill();
+      }
+      return;
+    }
+    if (g.type === 'gauge') {
+      // a KPI gauge that fills towards its target
+      const value = 0.35 + 0.5 * wave(t, 0.35, g.phase);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * 2);
+      ctx.lineWidth = r * 0.22;
+      ctx.strokeStyle = hexA(colors['--sky'], 0.6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * (1 + value));
+      ctx.strokeStyle = c3;
+      ctx.stroke();
+      const ang = Math.PI * (1 + value);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + r * 0.3);
+      ctx.lineTo(cx + Math.cos(ang) * r * 0.6, cy + r * 0.3 + Math.sin(ang) * r * 0.6);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = colors['--plum'];
+      ctx.stroke();
+    }
   };
 
   const draw = (time) => {
@@ -1191,7 +1350,19 @@ function initBackground() {
       ctx.fill();
     });
 
-    // 3. Drifting data points that ease away from the pointer
+    // 3. Floating chart shapes, passing by as the page scrolls
+    const span = height * 2.1;
+    glyphs.forEach((g) => {
+      const raw = g.y * height - scroll * (0.25 + g.float * 0.15) + Math.sin(t * 0.25 + g.phase) * 10;
+      const cy = (((raw + g.size) % span) + span) % span - g.size;
+      if (cy < -g.size || cy > height + g.size) return;
+      const cx = g.x * width + Math.cos(t * 0.2 + g.phase) * 8;
+      ctx.globalAlpha = dark ? 0.34 : 0.3;
+      drawGlyph(g, reduced ? 2 : t, cx, cy);
+    });
+    ctx.globalAlpha = 1;
+
+    // 4. Drifting data points that ease away from the pointer
     points.forEach((p) => {
       if (!reduced) {
         p.x += p.vx;
