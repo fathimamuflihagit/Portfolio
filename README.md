@@ -513,3 +513,8 @@ Text is normally one string. Optionally, any text can have two versions, `{ "pla
 Icons available for `icon` fields (including `region.icon` on a flow): store, file, upload, bucket, gear, catalog, search, chart, people, shield, key, log, lock, maple, dollar, clock, check, layers, model, formula, target, bell, growth.
 
 Only put numbers in a story that come from your own work, and label estimates as estimates.
+
+
+## Making sure visitors see your changes
+
+Browsers keep copies of the CSS and JavaScript files. The links to them end in a version, for example `css/style.css?v=20261128c`. After you change any file in `css/` or `js/`, change that version everywhere it appears (in `index.html`, `project.html`, `js/main.js`, `js/projects.js` and `js/story.js`) to a new value, such as today's date. Use your editor's "find and replace in files". Every link must use the same version.

@@ -19,7 +19,7 @@
  * ---------------------------------------------------------------------------
  */
 
-import { el, isTodo, safeUrl, prefersReducedMotion } from './projects.js';
+import { el, isTodo, safeUrl, prefersReducedMotion } from './projects.js?v=20261128c';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MODE_KEY = 'story-mode';

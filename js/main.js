@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js';
+} from './projects.js?v=20261128c';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
