@@ -48,6 +48,28 @@ const T = (x, y, txt, { size = 24, weight = 700, fill = P.ink, anchor = 'start' 
 
 const covers = [
   {
+    id: 'freshmart-predictive-analytics',
+    alt: 'Cover: 14% to 18%, and it is not luck. Two bars compare loyalty sign-up rates for the old and new checkout, beside a rising revenue trend line.',
+    spec: { bg: P.deepThunder, ink: '#FFFFFF', sub: P.sky, chip: P.lemon, chipInk: P.plum, glow: P.rose, kicker: 'Excel \u00b7 Python \u00b7 R', lines: ['14% \u2192 18%.', 'And it\u2019s', 'not luck.'], size: 84, note: 'Forecasts and an A/B test for a grocer' },
+    visual: (() => {
+      let v = '';
+      // revenue trend in the background
+      const ys = [324.6,322.6,331.6,342.2,348.1,359,366.5,364.7,369.6,368.8,387.6,408.5,380,378.2,385.8,391.6,407.2,414.4,422.3,420.4,426.5,422.5,444.3,472.1];
+      const X = (i) => 720 + (i / 23) * 410, Y = (val) => 300 - (val - 320) * 1.15;
+      v += `<path d="${ys.map((val, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(val).toFixed(1)}`).join('')}" fill="none" stroke="${P.sky}" stroke-width="4" stroke-linejoin="round" opacity="0.85"/>`;
+      v += `<path d="M${X(0)} ${Y(325.3)} L${X(26 * 23 / 23)} ${Y(462)}" stroke="${P.lemon}" stroke-width="3" stroke-dasharray="10 8" opacity="0.9"/>`;
+      // A/B bars
+      v += `<rect x="790" y="${560 - 14 * 14}" width="120" height="${14 * 14}" rx="12" fill="${P.sky}" fill-opacity="0.55"/>`;
+      v += `<rect x="970" y="${560 - 18 * 14}" width="120" height="${18 * 14}" rx="12" fill="${P.peony}"/>`;
+      v += T(850, 395, '14%', { size: 30, weight: 800, anchor: 'middle', fill: '#FFFFFF' });
+      v += T(1030, 340, '18%', { size: 30, weight: 800, anchor: 'middle', fill: P.plum });
+      v += T(850, 598, 'Old checkout', { size: 19, anchor: 'middle', fill: P.sky });
+      v += T(1030, 598, 'New checkout', { size: 19, anchor: 'middle', fill: P.peony });
+      v += `<rect x="985" y="250" width="92" height="34" rx="17" fill="${P.lemon}"/>` + T(1031, 274, 'p = 0.0075', { size: 16, anchor: 'middle', fill: P.plum });
+      return v;
+    })(),
+  },
+  {
     id: 'rocky-mountain-bikes-power-bi',
     alt: 'Cover: 73% of sales, 8% of profit. Two bars compare resellers’ share of sales with their share of profit.',
     spec: { bg: P.plum, ink: '#FFFFFF', sub: P.peony, chip: P.lemon, chipInk: P.plum, glow: P.rose, kicker: 'Power BI case study', lines: ['73% of sales.', '8% of profit.'], note: 'Where a bike company’s money really goes' },

@@ -16,7 +16,7 @@
  * ---------------------------------------------------------------------------
  */
 
-import { renderStory } from './story.js?v=20261222a';
+import { renderStory } from './story.js?v=20261222b';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CHART_JS_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js';
@@ -301,7 +301,7 @@ function formatter(spec, axis = 'y') {
   const unit = (axis === 'x' ? spec.x_unit : spec.unit) || '';
   const decimals = Number.isInteger(spec.decimals) ? spec.decimals : 1;
   const format = new Intl.NumberFormat('en-CA', { maximumFractionDigits: axis === 'x' ? 1 : decimals });
-  return (value) => `${prefix}${format.format(value)}${unit}`;
+  return (value) => (value === null || value === undefined || Number.isNaN(value) ? '–' : `${prefix}${format.format(value)}${unit}`);
 }
 
 /** Which colour slot each bar uses: by group (for example Urban / Suburban) or by series. */

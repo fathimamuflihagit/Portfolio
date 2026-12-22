@@ -2970,6 +2970,500 @@
       ]
     },
     {
+      "id": "freshmart-predictive-analytics",
+      "title": "FreshMart: Revenue Forecasting and a Checkout A/B Test",
+      "tagline": "A board report for a grocery chain built in Excel, Python and R: probability models for planning, a revenue forecast for Q1 2025, and an A/B test showing the new loyalty checkout lifts sign-ups from 14% to 18%.",
+      "role_tags": [
+        "Data",
+        "BI",
+        "Marketing"
+      ],
+      "tools": [
+        "Excel",
+        "Python",
+        "R"
+      ],
+      "course_code": "",
+      "context": "Statistics and predictive analytics course project, Sheridan College (November 2026)",
+      "status": "Completed",
+      "dataset": {
+        "name": "FreshMart case-study data (course dataset)",
+        "url": "",
+        "note": "A fictional Ontario grocery chain from the course brief: 24 months of revenue (January 2023 to December 2024), an A/B test with 2,400 customers, and population parameters for basket value, premium purchases and complaints."
+      },
+      "cover_image": "assets/img/projects/freshmart-predictive-analytics.webp",
+      "cover_alt": "Cover: 14% to 18%, and it is not luck. Two bars compare loyalty sign-up rates for the old and new checkout, beside a rising revenue trend line.",
+      "hide_cover": true,
+      "featured": false,
+      "github_url": "",
+      "live_dashboard_url": "",
+      "request": {
+        "label": "Request the report and code",
+        "intro": "The board report, the Excel workbook, the Python notebook and the R script are available on request.",
+        "message": "Hi Fathima, I'd like to see your FreshMart predictive analytics project (report, notebook and R script). Could you send it over?"
+      },
+      "business_problem": "FreshMart, a regional grocery chain in Ontario, needed a report for its board answering three questions: where is revenue heading, are customer patterns predictable enough to plan staffing and stock, and did the new loyalty app checkout, tested in half the stores, really improve sign-ups?",
+      "highlights": [
+        {
+          "value": "+$5.3K",
+          "label": "Revenue growth per month",
+          "note": "Linear trend, R² = 0.926"
+        },
+        {
+          "value": "$452–462K",
+          "label": "Forecast per month",
+          "note": "January to March 2025"
+        },
+        {
+          "value": "14% → 18%",
+          "label": "Loyalty sign-ups",
+          "note": "New checkout, p = 0.0075"
+        },
+        {
+          "value": "$18K",
+          "label": "Extra member spending",
+          "note": "Per 10,000 visitors, per year"
+        }
+      ],
+      "story": {
+        "title": "Three questions from the board",
+        "blocks": [
+          {
+            "type": "cards",
+            "title": "Each tool answered one question",
+            "intro": "Each question was answered with the tool that suits it best, and every result was turned into a plain-language recommendation.",
+            "items": [
+              {
+                "icon": "growth",
+                "value": "Python",
+                "title": "Where is revenue heading?",
+                "text": "A 3-month moving average, a linear trend (R² = 0.926), a forecast for January–March 2025 and a 95% confidence interval for 2024's typical month."
+              },
+              {
+                "icon": "people",
+                "value": "Excel",
+                "title": "Can we plan around customers?",
+                "text": "Normal, binomial and Poisson models for basket value, premium-item buyers per hour and weekly complaints, all as live Excel formulas."
+              },
+              {
+                "icon": "check",
+                "value": "R",
+                "title": "Did the new checkout work?",
+                "text": "A two-proportion z-test on 2,400 customers: sign-ups rose from 14% to 18%, and the difference is statistically significant (p = 0.0075)."
+              }
+            ]
+          }
+        ]
+      },
+      "visuals_title": "Results and visuals",
+      "visuals_intro": "Hover over any chart to see the numbers, or switch to the table view. All values were recalculated from the original data.",
+      "charts": [
+        {
+          "type": "line",
+          "title": "Monthly revenue and 3-month moving average ($K)",
+          "labels": [
+            "Jan 2023",
+            "Feb 2023",
+            "Mar 2023",
+            "Apr 2023",
+            "May 2023",
+            "Jun 2023",
+            "Jul 2023",
+            "Aug 2023",
+            "Sep 2023",
+            "Oct 2023",
+            "Nov 2023",
+            "Dec 2023",
+            "Jan 2024",
+            "Feb 2024",
+            "Mar 2024",
+            "Apr 2024",
+            "May 2024",
+            "Jun 2024",
+            "Jul 2024",
+            "Aug 2024",
+            "Sep 2024",
+            "Oct 2024",
+            "Nov 2024",
+            "Dec 2024"
+          ],
+          "category_title": "Month",
+          "prefix": "$",
+          "unit": "K",
+          "decimals": 1,
+          "series": [
+            {
+              "name": "Monthly revenue",
+              "values": [
+                324.6,
+                322.6,
+                331.6,
+                342.2,
+                348.1,
+                359.0,
+                366.5,
+                364.7,
+                369.6,
+                368.8,
+                387.6,
+                408.5,
+                380.0,
+                378.2,
+                385.8,
+                391.6,
+                407.2,
+                414.4,
+                422.3,
+                420.4,
+                426.5,
+                422.5,
+                444.3,
+                472.1
+              ]
+            },
+            {
+              "name": "3-month moving average",
+              "values": [
+                null,
+                null,
+                326.3,
+                332.1,
+                340.6,
+                349.8,
+                357.9,
+                363.4,
+                366.9,
+                367.7,
+                375.3,
+                388.3,
+                392.0,
+                388.9,
+                381.3,
+                385.2,
+                394.9,
+                404.4,
+                414.6,
+                419.0,
+                423.1,
+                423.1,
+                431.1,
+                446.3
+              ]
+            }
+          ],
+          "caption": "Revenue grew from $324.6K to $472.1K, and 2024 was about 16% higher than 2023. Each year peaks in November–December and dips in January."
+        },
+        {
+          "type": "line",
+          "title": "Trend line and forecast to March 2025 ($K)",
+          "labels": [
+            "Jan 2023",
+            "Feb 2023",
+            "Mar 2023",
+            "Apr 2023",
+            "May 2023",
+            "Jun 2023",
+            "Jul 2023",
+            "Aug 2023",
+            "Sep 2023",
+            "Oct 2023",
+            "Nov 2023",
+            "Dec 2023",
+            "Jan 2024",
+            "Feb 2024",
+            "Mar 2024",
+            "Apr 2024",
+            "May 2024",
+            "Jun 2024",
+            "Jul 2024",
+            "Aug 2024",
+            "Sep 2024",
+            "Oct 2024",
+            "Nov 2024",
+            "Dec 2024",
+            "Jan 2025",
+            "Feb 2025",
+            "Mar 2025"
+          ],
+          "category_title": "Month",
+          "prefix": "$",
+          "unit": "K",
+          "decimals": 1,
+          "series": [
+            {
+              "name": "Actual revenue",
+              "values": [
+                324.6,
+                322.6,
+                331.6,
+                342.2,
+                348.1,
+                359.0,
+                366.5,
+                364.7,
+                369.6,
+                368.8,
+                387.6,
+                408.5,
+                380.0,
+                378.2,
+                385.8,
+                391.6,
+                407.2,
+                414.4,
+                422.3,
+                420.4,
+                426.5,
+                422.5,
+                444.3,
+                472.1,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "name": "Trend and forecast (ŷ = 319.99 + 5.26t)",
+              "values": [
+                325.3,
+                330.5,
+                335.8,
+                341.1,
+                346.3,
+                351.6,
+                356.8,
+                362.1,
+                367.4,
+                372.6,
+                377.9,
+                383.2,
+                388.4,
+                393.7,
+                399.0,
+                404.2,
+                409.5,
+                414.7,
+                420.0,
+                425.3,
+                430.5,
+                435.8,
+                441.1,
+                446.3,
+                451.6,
+                456.9,
+                462.1
+              ]
+            }
+          ],
+          "caption": "The trend explains 92.6% of the variation. Forecasts: $451.6K (Jan), $456.9K (Feb) and $462.1K (Mar 2025). The usual January dip is a caveat for the first month."
+        },
+        {
+          "type": "bar",
+          "title": "Loyalty sign-up rate by checkout (%)",
+          "labels": [
+            "Old checkout (A)",
+            "New checkout (B)"
+          ],
+          "highlight": 1,
+          "category_title": "Checkout",
+          "unit": "%",
+          "decimals": 1,
+          "series": [
+            {
+              "name": "Sign-up rate",
+              "values": [
+                14.0,
+                18.0
+              ]
+            }
+          ],
+          "caption": "1,200 customers in each group. A 4-point lift (28.6% relative): about 400 extra sign-ups per 10,000 customers."
+        }
+      ],
+      "comparison": {
+        "title": "Old vs new checkout (4-week test)",
+        "columns": [
+          "Old checkout (A)",
+          "New checkout (B)"
+        ],
+        "rows": [
+          {
+            "label": "Customers",
+            "values": [
+              "1,200",
+              "1,200"
+            ],
+            "bars": [
+              1200,
+              1200
+            ]
+          },
+          {
+            "label": "Loyalty sign-ups",
+            "values": [
+              "168",
+              "216"
+            ],
+            "bars": [
+              168,
+              216
+            ]
+          },
+          {
+            "label": "Sign-up rate",
+            "values": [
+              "14.0%",
+              "18.0%"
+            ],
+            "bars": [
+              14,
+              18
+            ]
+          }
+        ],
+        "note": "Two-proportion z-test: pooled rate 0.16, standard error 0.01497, z = 2.67, p = 0.0075. Since p < 0.05, the improvement is very unlikely to be chance."
+      },
+      "tabs_title": "How each tool was used",
+      "subprojects": [
+        {
+          "title": "Excel: probability models",
+          "tool": "Excel",
+          "description": "One sheet per task, with parameters in labelled cells and every answer a live formula.",
+          "steps": [
+            "Normal (μ = $62, σ = $14) with NORM.DIST and NORM.INV: 19.6% spend under $50, 9.9% over $80, 70.5% in between; the top 10% spend over $79.94",
+            "Binomial (50 customers an hour, p = 0.22) with BINOM.DIST: expect 11 premium buyers (SD 2.93); 15 or more happens 11.8% of the time",
+            "Poisson (8 complaints a week) with POISSON.DIST: exactly 8 is 14.0% likely; 12 or more is 11.2%; about 1.14 a day"
+          ],
+          "chart": {
+            "type": "bar",
+            "size": "short",
+            "title": "Where customers' basket values fall (%)",
+            "labels": [
+              "Under $50",
+              "$50–$80",
+              "Over $80"
+            ],
+            "highlight": 1,
+            "category_title": "Basket value",
+            "unit": "%",
+            "decimals": 1,
+            "series": [
+              {
+                "name": "Share of customers",
+                "values": [
+                  19.6,
+                  70.5,
+                  9.9
+                ]
+              }
+            ]
+          },
+          "key_insight": "Busy premium hours and high-complaint weeks (about 1 in 9) are normal variation, not warning signs, so staffing and stock can be planned from these models."
+        },
+        {
+          "title": "Python: forecast and confidence interval",
+          "tool": "Python",
+          "description": "A Jupyter notebook with pandas, NumPy, Matplotlib and SciPy.",
+          "steps": [
+            "Line chart of 24 months with a 3-month moving average (rolling mean)",
+            "Linear trend with scipy linregress: ŷ = 319.99 + 5.26t, R² = 0.926, and forecasts for months 25–27",
+            "95% confidence interval for 2024's mean month: $413.8K ± $15.7K, so ($398.1K, $429.4K)",
+            "Sample size for a ±$5K margin: 118 months, almost 10 years, so a trend model is the better route to precision"
+          ],
+          "chart": {
+            "type": "bar",
+            "size": "short",
+            "title": "Forecast revenue, January–March 2025 ($K)",
+            "labels": [
+              "Jan 2025",
+              "Feb 2025",
+              "Mar 2025"
+            ],
+            "category_title": "Month",
+            "prefix": "$",
+            "unit": "K",
+            "decimals": 1,
+            "series": [
+              {
+                "name": "Forecast",
+                "values": [
+                  451.6,
+                  456.9,
+                  462.1
+                ]
+              }
+            ]
+          },
+          "key_insight": "Revenue grows by about $5,260 a month with a strong, reliable trend, so the board can plan on roughly $450K–$460K a month for Q1 2025."
+        },
+        {
+          "title": "R: A/B test",
+          "tool": "R",
+          "description": "A commented R script with the full five-step hypothesis test, checked with prop.test().",
+          "steps": [
+            "Conversion rates: A = 168/1,200 = 14.0%, B = 216/1,200 = 18.0%; lift +4 points",
+            "H₀: p_B = p_A vs H₁: p_B ≠ p_A, at α = 0.05",
+            "Pooled proportion 0.16, standard error 0.01497, z = 2.673, two-tailed p = 0.0075",
+            "Revenue impact: 400 extra members × $45 a year = $18,000 per 10,000 visitors"
+          ],
+          "chart": {
+            "type": "bar",
+            "size": "short",
+            "title": "Test statistic vs the 5% cut-off (|z|)",
+            "labels": [
+              "Our result",
+              "Cut-off (α = 0.05)"
+            ],
+            "highlight": 0,
+            "category_title": "",
+            "decimals": 2,
+            "series": [
+              {
+                "name": "|z|",
+                "values": [
+                  2.67,
+                  1.96
+                ]
+              }
+            ]
+          },
+          "key_insight": "The z-statistic (2.67) is well past the 1.96 cut-off, so we reject H₀: the new checkout really does raise sign-ups."
+        }
+      ],
+      "insights": [
+        "Revenue is growing steadily and predictably: about $5,260 a month, with a trend that explains 92.6% of the variation.",
+        "There is a clear seasonal pattern: a holiday peak every November–December and a dip every January.",
+        "About 70.5% of customers spend $50–$80 a visit, and the top 10% spend more than $79.94: a natural threshold for a premium reward tier.",
+        "15+ premium buyers in an hour (11.8%) and 12+ complaints in a week (11.2%) are normal variation, not alarms.",
+        "The new checkout lifted loyalty sign-ups from 14% to 18%, and the result is statistically significant (z = 2.67, p = 0.0075)."
+      ],
+      "recommendations": [
+        "Roll out the new loyalty app checkout to all stores: about 400 extra members and $18,000 a year in extra member spending per 10,000 visitors.",
+        "Use the trend forecast ($451.6K–$462.1K a month) as the Q1 2025 baseline, allowing for the usual January dip.",
+        "Plan staffing and premium stock from the binomial and Poisson models instead of reacting to single busy hours or weeks.",
+        "Keep monitoring after rollout: sign-up rates, member spending and monthly revenue against the forecast, since the test ran for only 4 weeks."
+      ],
+      "approach": [],
+      "improvements": [
+        "Add a seasonal model (for example, monthly dummies or Holt-Winters) so the January dip is built into the forecast.",
+        "Re-run the A/B test over a longer period, or across more store types, to check that the lift holds."
+      ],
+      "section_order": [
+        "problem",
+        "story",
+        "visuals",
+        "insights",
+        "recommendations",
+        "tools",
+        "dataset",
+        "next",
+        "links"
+      ],
+      "hide_sections": [
+        "approach"
+      ]
+    },
+    {
       "id": "retail-sales-dashboard",
       "title": "Retail Sales Performance Dashboard",
       "tagline": "From raw order lines to a regional KPI dashboard a sales manager could open on Monday morning.",
