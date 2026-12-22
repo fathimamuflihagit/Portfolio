@@ -1596,7 +1596,7 @@
     {
       "id": "ai-credit-risk-monitoring-project-plan",
       "title": "AI Credit Risk Early Warning System: Project Plan for RBC",
-      "tagline": "Planning a CA$2M, 12-month project that adds a machine-learning early-warning layer to a bank's small-business credit monitoring: charter, WBS and balanced scorecard done, full plan in progress.",
+      "tagline": "A complete plan for a CA$2M, 52-week project that adds a machine-learning early-warning layer to a bank’s small-business credit monitoring: scope, schedule, resources, budget, risks and earned value.",
       "role_tags": [
         "Business Analyst",
         "Finance",
@@ -1606,72 +1606,84 @@
         "PowerPoint"
       ],
       "course_code": "MGMT51463",
-      "context": "Project and performance management course project, Sheridan College (Fall 2026)",
-      "status": "In progress",
+      "context": "Project and performance management course project, Sheridan College (December 2026)",
+      "status": "Completed",
       "dataset": {
         "name": "RBC 2025 Strategic Update (public)",
         "url": "",
         "note": "A course project proposal built on RBC's public 2025 Strategic Update. It is a planning exercise; it is not affiliated with, commissioned by or endorsed by RBC."
       },
       "cover_image": "assets/img/projects/ai-credit-risk-monitoring-project-plan.webp",
-      "cover_alt": "Cover: Spot risky loans before they go bad. A risk line rising past an alert threshold.",
+      "cover_alt": "Cover: A CA$2M plan to spot risky loans early. A risk line rising past an alert threshold.",
       "hide_cover": true,
       "featured": false,
       "github_url": "",
       "live_dashboard_url": "",
       "request": {
-        "label": "Request the project charter",
-        "intro": "The project charter, work breakdown structure and balanced scorecard are available on request. The full plan follows in December 2026.",
-        "message": "Hi Fathima, I'd like to see your AI Credit Risk Early Warning project plan (charter, WBS and balanced scorecard). Could you send it over?"
+        "label": "Request the full project plan",
+        "intro": "The full project plan (charter, WBS, network diagram, budget, risk register and earned value analysis) is available on request.",
+        "message": "Hi Fathima, I'd like to see your AI Credit Risk Early Warning project plan. Could you send it over?"
       },
-      "business_problem": "RBC plans to grow AI-driven small-business credit decisions from 45% in 2025 to 90% by 2027. As more lending decisions are automated, the bank needs stronger monitoring to spot high-risk accounts earlier, reduce credit losses and help analysts respond faster. This project plans a machine-learning early-warning layer on top of the existing credit-risk framework, with alerts on a monitoring dashboard. This is a course planning project based on RBC's public 2025 Strategic Update; it is not affiliated with or endorsed by RBC.",
+      "business_problem": "RBC plans to grow AI-driven small-business credit decisions from 45% in 2025 to 90% by 2027, while its provisions for credit losses rose 35% in one year ($3.23B to $4.36B). As more lending is automated, the bank needs to spot high-risk accounts earlier. This plan adds a machine-learning early-warning layer to RBC's existing credit-risk framework: it continuously checks payment history, delinquency patterns and repayment trends, and sends alerts to analysts through a dashboard, with an analyst reviewing every high-risk alert. This is a course planning project based on RBC's public 2025 Strategic Update and fiscal 2025 results; it is not affiliated with or endorsed by RBC.",
       "highlights": [
         {
           "value": "CA$2M",
-          "label": "Project budget",
-          "note": "Development, integration, testing and rollout"
+          "label": "Total budget",
+          "note": "$1,844,990 cost baseline + $155,010 management reserve"
         },
         {
-          "value": "12 months",
-          "label": "Duration",
-          "note": "Planning to pilot and final rollout"
+          "value": "52 weeks",
+          "label": "29 activities",
+          "note": "20 on the critical path, 10 milestones"
         },
         {
-          "value": "45% → 90%",
-          "label": "AI-driven credit decisions",
-          "note": "RBC's target, 2025 to 2027"
+          "value": "8,071 h",
+          "label": "Planned work",
+          "note": "10 roles, peaking at 1,086 hours in month 6"
         },
         {
-          "value": "Part A done",
-          "label": "Charter, WBS, scorecard",
-          "note": "Full plan due December 2026"
+          "value": "$104K",
+          "label": "Contingency reserve",
+          "note": "From 10 risks: $161K threat EMV − $57K opportunity EMV"
         }
       ],
       "story": {
-        "title": "The plan so far",
+        "title": "The plan, step by step",
         "blocks": [
           {
             "type": "cards",
-            "title": "Three SMART objectives",
-            "intro": "Each objective is specific, measurable and time-bound, so the project can be judged against it later.",
+            "title": "Five SMART objectives",
+            "intro": "Each objective is specific, measurable and time-bound, and each one is tracked later by a quality metric or the earned value analysis.",
             "items": [
               {
                 "icon": "clock",
                 "value": "20–30%",
                 "title": "Faster risk identification",
-                "text": "Within 12 months, through continuous monitoring of key credit-risk indicators."
+                "text": "From first warning sign to analyst review, within 12 months of go-live."
               },
               {
                 "icon": "bell",
                 "value": "15–20%",
                 "title": "Fewer unnecessary alerts",
-                "text": "Within 6 months, tracked through the monitoring dashboard's alert logs."
+                "text": "Measured from dashboard alert logs, within 6 months of go-live."
               },
               {
                 "icon": "target",
-                "value": "85%",
-                "title": "Accuracy on high-risk accounts",
-                "text": "Validated every quarter against actual delinquency outcomes."
+                "value": "≥ 85%",
+                "title": "Model accuracy",
+                "text": "High-risk accounts correctly flagged, first by week 25, then every quarter."
+              },
+              {
+                "icon": "people",
+                "value": "100%",
+                "title": "Analysts trained",
+                "text": "Before the pilot in week 40, with at least 80% on a post-training test."
+              },
+              {
+                "icon": "dollar",
+                "value": "≥ 0.95",
+                "title": "CPI and SPI",
+                "text": "On budget and on schedule at every phase review, by week 52."
               }
             ]
           },
@@ -1707,7 +1719,7 @@
           {
             "type": "tree",
             "title": "Work breakdown structure",
-            "intro": "The whole project broken into six deliverables and their work packages. The full WBS goes down to level 5 (detailed tasks); levels 2 to 4 are shown here.",
+            "intro": "The whole project broken into six deliverables, down to level 5 (detailed tasks). These level-5 tasks became the 29 activities in the schedule.",
             "root": {
               "code": "1.0",
               "name": "AI Credit Risk Early Warning & Continuous Monitoring System"
@@ -1723,7 +1735,17 @@
                     "children": [
                       {
                         "code": "1.1.1.1",
-                        "name": "Scope & Objectives"
+                        "name": "Scope & Objectives",
+                        "children": [
+                          {
+                            "code": "1.1.1.1.1",
+                            "name": "Project Charter"
+                          },
+                          {
+                            "code": "1.1.1.1.2",
+                            "name": "Requirements Definition"
+                          }
+                        ]
                       },
                       {
                         "code": "1.1.1.2",
@@ -1747,7 +1769,17 @@
                     "children": [
                       {
                         "code": "1.2.1.1",
-                        "name": "Internal Data"
+                        "name": "Internal Data",
+                        "children": [
+                          {
+                            "code": "1.2.1.1.1",
+                            "name": "Payment History"
+                          },
+                          {
+                            "code": "1.2.1.1.2",
+                            "name": "Account Details"
+                          }
+                        ]
                       },
                       {
                         "code": "1.2.1.2",
@@ -1761,11 +1793,23 @@
                     "children": [
                       {
                         "code": "1.2.2.1",
-                        "name": "Data Cleaning"
+                        "name": "Data Cleaning",
+                        "children": [
+                          {
+                            "code": "1.2.2.1.1",
+                            "name": "Credit Utilization"
+                          }
+                        ]
                       },
                       {
                         "code": "1.2.2.2",
-                        "name": "Risk Indicators"
+                        "name": "Risk Indicator",
+                        "children": [
+                          {
+                            "code": "1.2.2.2.2",
+                            "name": "Delinquency Indicators"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1781,11 +1825,31 @@
                     "children": [
                       {
                         "code": "1.3.1.1",
-                        "name": "Risk Variables"
+                        "name": "Risk Variables",
+                        "children": [
+                          {
+                            "code": "1.3.1.1.1",
+                            "name": "High-Risk Criteria"
+                          },
+                          {
+                            "code": "1.3.1.1.2",
+                            "name": "Risk Thresholds"
+                          }
+                        ]
                       },
                       {
                         "code": "1.3.1.2",
-                        "name": "Alert Logic"
+                        "name": "Alert Logic",
+                        "children": [
+                          {
+                            "code": "1.3.1.2.1",
+                            "name": "Alert Categories"
+                          },
+                          {
+                            "code": "1.3.1.2.2",
+                            "name": "Alert Priorities"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -1795,11 +1859,31 @@
                     "children": [
                       {
                         "code": "1.3.2.1",
-                        "name": "Model Training"
+                        "name": "Model Training",
+                        "children": [
+                          {
+                            "code": "1.3.2.1.1",
+                            "name": "Training Data Setup"
+                          },
+                          {
+                            "code": "1.3.2.1.2",
+                            "name": "Model Training"
+                          }
+                        ]
                       },
                       {
                         "code": "1.3.2.2",
-                        "name": "Model Validation"
+                        "name": "Model Validation",
+                        "children": [
+                          {
+                            "code": "1.3.2.2.1",
+                            "name": "Accuracy Testing"
+                          },
+                          {
+                            "code": "1.3.2.2.2",
+                            "name": "False-Positive Testing"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1819,7 +1903,17 @@
                       },
                       {
                         "code": "1.4.1.2",
-                        "name": "Reporting"
+                        "name": "Reporting",
+                        "children": [
+                          {
+                            "code": "1.4.1.2.1",
+                            "name": "KPI Reports"
+                          },
+                          {
+                            "code": "1.4.1.2.2",
+                            "name": "Risk Alert Reports"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -1849,7 +1943,17 @@
                     "children": [
                       {
                         "code": "1.5.1.1",
-                        "name": "Functional Testing"
+                        "name": "Functional Testing",
+                        "children": [
+                          {
+                            "code": "1.5.1.1.1",
+                            "name": "Data Processing Tests"
+                          },
+                          {
+                            "code": "1.5.1.1.2",
+                            "name": "Alert Functionality Tests"
+                          }
+                        ]
                       },
                       {
                         "code": "1.5.1.2",
@@ -1883,7 +1987,17 @@
                     "children": [
                       {
                         "code": "1.6.1.1",
-                        "name": "Training Development"
+                        "name": "Training Development",
+                        "children": [
+                          {
+                            "code": "1.6.1.1.1",
+                            "name": "User Guide"
+                          },
+                          {
+                            "code": "1.6.1.1.2",
+                            "name": "Training Materials"
+                          }
+                        ]
                       },
                       {
                         "code": "1.6.1.2",
@@ -1910,13 +2024,440 @@
               {
                 "level": "Level 4",
                 "name": "work packages"
+              },
+              {
+                "level": "Level 5",
+                "name": "detailed tasks"
+              }
+            ]
+          },
+          {
+            "type": "quadrant",
+            "title": "17 stakeholders, and how each is engaged",
+            "intro": "Each stakeholder was rated on interest and influence. Twelve have high influence, so they are involved from planning, not at the end.",
+            "y_label": "Influence (low → high)",
+            "x_label": "Interest (low → high)",
+            "quadrants": [
+              {
+                "slot": "top-left",
+                "name": "Keep satisfied",
+                "how": "Monthly reviews and early sign-offs",
+                "items": [
+                  {
+                    "id": "S2",
+                    "name": "Steering Committee"
+                  },
+                  {
+                    "id": "S7",
+                    "name": "Compliance & Privacy"
+                  },
+                  {
+                    "id": "S8",
+                    "name": "Model Risk Mgmt"
+                  },
+                  {
+                    "id": "S9",
+                    "name": "Internal Audit"
+                  },
+                  {
+                    "id": "S10",
+                    "name": "Technology & Ops"
+                  },
+                  {
+                    "id": "S11",
+                    "name": "Information Security"
+                  },
+                  {
+                    "id": "S12",
+                    "name": "Finance"
+                  },
+                  {
+                    "id": "S15",
+                    "name": "Federal regulators"
+                  }
+                ]
+              },
+              {
+                "slot": "top-right",
+                "name": "Manage closely",
+                "how": "Weekly reports, daily stand-ups, pilot roles",
+                "items": [
+                  {
+                    "id": "S1",
+                    "name": "Project Sponsor"
+                  },
+                  {
+                    "id": "S3",
+                    "name": "Project Manager"
+                  },
+                  {
+                    "id": "S4",
+                    "name": "Project team"
+                  },
+                  {
+                    "id": "S5",
+                    "name": "Credit-risk analysts"
+                  }
+                ]
+              },
+              {
+                "slot": "bottom-left",
+                "name": "Monitor",
+                "how": "Supplier reviews and delivery tracking",
+                "items": [
+                  {
+                    "id": "S13",
+                    "name": "Procurement"
+                  },
+                  {
+                    "id": "S17",
+                    "name": "Credit bureau"
+                  }
+                ]
+              },
+              {
+                "slot": "bottom-right",
+                "name": "Keep informed",
+                "how": "Go-live updates and privacy notices",
+                "items": [
+                  {
+                    "id": "S6",
+                    "name": "Relationship managers"
+                  },
+                  {
+                    "id": "S14",
+                    "name": "Small-business clients"
+                  },
+                  {
+                    "id": "S16",
+                    "name": "AI/ML vendor"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gantt",
+            "title": "52-week schedule and critical path",
+            "intro": "The 29 activities come from the WBS. A forward and backward pass (activity-on-node) found the critical path: 20 activities with no slack, so any delay to them moves the end date. Bars with dashed tails have slack.",
+            "weeks": 52,
+            "milestones": [
+              {
+                "week": 0,
+                "name": "Project kicked off"
+              },
+              {
+                "week": 5,
+                "name": "Project plan approved"
+              },
+              {
+                "week": 13,
+                "name": "Data prepared"
+              },
+              {
+                "week": 25,
+                "name": "AI model validated"
+              },
+              {
+                "week": 31,
+                "name": "Dashboard and integration completed"
+              },
+              {
+                "week": 38,
+                "name": "System testing completed"
+              },
+              {
+                "week": 40,
+                "name": "Analysts trained"
+              },
+              {
+                "week": 46,
+                "name": "Pilot completed"
+              },
+              {
+                "week": 49,
+                "name": "Pilot evaluation signed off"
+              },
+              {
+                "week": 52,
+                "name": "System deployed and handed over"
+              }
+            ],
+            "phases": [
+              {
+                "code": "1.1",
+                "name": "Project Management",
+                "activities": [
+                  {
+                    "id": "A",
+                    "name": "Scope & Objectives",
+                    "es": 0,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "B",
+                    "name": "Schedule & Budget",
+                    "es": 3,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
+              },
+              {
+                "code": "1.2",
+                "name": "Data & Risk Analysis",
+                "activities": [
+                  {
+                    "id": "C",
+                    "name": "Payment History",
+                    "es": 5,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "D",
+                    "name": "Account Details",
+                    "es": 5,
+                    "dur": 2,
+                    "slack": 1,
+                    "critical": false
+                  },
+                  {
+                    "id": "E",
+                    "name": "External Data",
+                    "es": 5,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "F",
+                    "name": "Data Cleaning",
+                    "es": 8,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "G",
+                    "name": "Risk Indicator",
+                    "es": 11,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
+              },
+              {
+                "code": "1.3",
+                "name": "AI Model Development",
+                "activities": [
+                  {
+                    "id": "H",
+                    "name": "High-Risk Criteria",
+                    "es": 13,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "I",
+                    "name": "Risk Thresholds",
+                    "es": 15,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "J",
+                    "name": "Alert Categories",
+                    "es": 17,
+                    "dur": 2,
+                    "slack": 3,
+                    "critical": false
+                  },
+                  {
+                    "id": "K",
+                    "name": "Alert Priorities",
+                    "es": 19,
+                    "dur": 1,
+                    "slack": 3,
+                    "critical": false
+                  },
+                  {
+                    "id": "L",
+                    "name": "Training Data Setup",
+                    "es": 11,
+                    "dur": 2,
+                    "slack": 4,
+                    "critical": false
+                  },
+                  {
+                    "id": "M",
+                    "name": "Model Training",
+                    "es": 17,
+                    "dur": 4,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "N",
+                    "name": "Accuracy Testing",
+                    "es": 21,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "O",
+                    "name": "False-Positive Testing",
+                    "es": 23,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
+              },
+              {
+                "code": "1.4",
+                "name": "Dashboard & System Integration",
+                "activities": [
+                  {
+                    "id": "P",
+                    "name": "Dashboard Views",
+                    "es": 20,
+                    "dur": 3,
+                    "slack": 6,
+                    "critical": false
+                  },
+                  {
+                    "id": "Q",
+                    "name": "KPI Reports",
+                    "es": 23,
+                    "dur": 2,
+                    "slack": 6,
+                    "critical": false
+                  },
+                  {
+                    "id": "R",
+                    "name": "Risk Alert Reports",
+                    "es": 25,
+                    "dur": 2,
+                    "slack": 6,
+                    "critical": false
+                  },
+                  {
+                    "id": "S",
+                    "name": "API Integration",
+                    "es": 25,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "T",
+                    "name": "Security & Compliance",
+                    "es": 28,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
+              },
+              {
+                "code": "1.5",
+                "name": "Testing & Pilot Implementation",
+                "activities": [
+                  {
+                    "id": "U",
+                    "name": "Data Processing Tests",
+                    "es": 31,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "V",
+                    "name": "Alert Functionality Tests",
+                    "es": 33,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "W",
+                    "name": "Integration Testing",
+                    "es": 35,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "Z",
+                    "name": "Pilot Execution",
+                    "es": 40,
+                    "dur": 6,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "AA",
+                    "name": "Performance Evaluation",
+                    "es": 46,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
+              },
+              {
+                "code": "1.6",
+                "name": "Deployment, Training & Handover",
+                "activities": [
+                  {
+                    "id": "X",
+                    "name": "User Guide",
+                    "es": 23,
+                    "dur": 2,
+                    "slack": 11,
+                    "critical": false
+                  },
+                  {
+                    "id": "Y",
+                    "name": "Training Materials",
+                    "es": 25,
+                    "dur": 2,
+                    "slack": 11,
+                    "critical": false
+                  },
+                  {
+                    "id": "AB",
+                    "name": "Training Delivery",
+                    "es": 38,
+                    "dur": 2,
+                    "slack": 0,
+                    "critical": true
+                  },
+                  {
+                    "id": "AC",
+                    "name": "Deployment & Handover",
+                    "es": 49,
+                    "dur": 3,
+                    "slack": 0,
+                    "critical": true
+                  }
+                ]
               }
             ]
           },
           {
             "type": "scorecard",
             "title": "Balanced scorecard and KPIs",
-            "intro": "The scorecard links the project to the bank's vision and sets the KPIs that will be used to judge its performance, across four perspectives.",
+            "intro": "The scorecard links the project to the bank’s vision with 12 KPIs across four perspectives.",
             "vision": "To be one of the world's most trusted and successful financial institutions, by growing AI-driven small-business credit decisions from 45% to 90% by 2027.",
             "perspectives": [
               {
@@ -1926,13 +2467,18 @@
                 "rows": [
                   {
                     "objective": "Reduce potential credit losses",
-                    "kpi": "Reduction in credit losses on monitored small-business accounts",
-                    "target": "10% within 12 months of rollout"
+                    "kpi": "Credit losses on monitored small-business accounts",
+                    "target": "↓ 10% within 12 months of rollout"
                   },
                   {
                     "objective": "Control project spending",
                     "kpi": "Total project cost",
                     "target": "Within the CA$2M budget"
+                  },
+                  {
+                    "objective": "Deliver value for the investment",
+                    "kpi": "Cost Performance Index (CPI) at each phase review",
+                    "target": "≥ 0.95"
                   }
                 ]
               },
@@ -1944,12 +2490,17 @@
                   {
                     "objective": "Support at-risk clients early",
                     "kpi": "% of flagged clients contacted within 5 business days",
-                    "target": "85% or more within the first 12 months"
+                    "target": "≥ 85% in the first 12 months"
                   },
                   {
                     "objective": "Provide timely support",
                     "kpi": "Average response time",
-                    "target": "20% reduction"
+                    "target": "↓ 20%"
+                  },
+                  {
+                    "objective": "Keep client data private and secure",
+                    "kpi": "Privacy or security incidents involving client data",
+                    "target": "0 incidents"
                   }
                 ]
               },
@@ -1960,13 +2511,18 @@
                 "rows": [
                   {
                     "objective": "Integrate with existing operations",
-                    "kpi": "System integration tests passed",
-                    "target": "95% or more"
+                    "kpi": "Successful system integration tests",
+                    "target": "≥ 95%"
                   },
                   {
                     "objective": "Keep the AI model accurate",
                     "kpi": "Accuracy in flagging high-risk accounts",
-                    "target": "85% or higher"
+                    "target": "≥ 85%"
+                  },
+                  {
+                    "objective": "Reduce unnecessary alerts",
+                    "kpi": "False or low-value alerts sent to analysts",
+                    "target": "↓ 15–20% within 6 months"
                   }
                 ]
               },
@@ -1984,15 +2540,176 @@
                     "objective": "Build capability to run the system",
                     "kpi": "User training and readiness",
                     "target": "100%"
+                  },
+                  {
+                    "objective": "Strengthen analyst skills",
+                    "kpi": "Post-training test score",
+                    "target": "≥ 80% pass mark"
                   }
                 ]
               }
             ]
           },
           {
+            "type": "risks",
+            "title": "Risk register: 5 threats, 5 opportunities",
+            "intro": "Each risk was rated on probability and impact (1 to 5) and given an expected monetary value (EMV = probability × cost impact). All ten affect activities on the critical path.",
+            "items": [
+              {
+                "id": "T1",
+                "name": "Old credit data has gaps or mistakes",
+                "p": 4,
+                "i": 4,
+                "emv": 60000
+              },
+              {
+                "id": "T2",
+                "name": "Model catches fewer than 85% of high-risk accounts",
+                "p": 3,
+                "i": 4,
+                "emv": 25000
+              },
+              {
+                "id": "T3",
+                "name": "Older bank systems need extra integration work",
+                "p": 3,
+                "i": 4,
+                "emv": 36000
+              },
+              {
+                "id": "T4",
+                "name": "OSFI / PIPEDA sign-off takes longer",
+                "p": 2,
+                "i": 4,
+                "emv": 20000
+              },
+              {
+                "id": "T5",
+                "name": "Cyber attack leaks client credit data",
+                "p": 1,
+                "i": 5,
+                "emv": 20000
+              },
+              {
+                "id": "O1",
+                "name": "Reuse the bank's cloud data platform",
+                "p": 4,
+                "i": 3,
+                "emv": 24000
+              },
+              {
+                "id": "O2",
+                "name": "Internal data scientists available",
+                "p": 4,
+                "i": 2,
+                "emv": 14000
+              },
+              {
+                "id": "O3",
+                "name": "Pilot goes very well: early handover",
+                "p": 3,
+                "i": 2,
+                "emv": 10000
+              },
+              {
+                "id": "O4",
+                "name": "Vendor discount for a case study",
+                "p": 3,
+                "i": 1,
+                "emv": 6000
+              },
+              {
+                "id": "O5",
+                "name": "Data arrives earlier than planned",
+                "p": 2,
+                "i": 1,
+                "emv": 3000
+              }
+            ],
+            "cr_title": "How the contingency reserve was set",
+            "cr_note": "The $104,000 reserve (5.2% of the budget) covers known risks and sits inside the CA$2M. Unknown risks are covered by the separate $155,010 management reserve.",
+            "note": "Responses: mitigate T1–T4 (for example, check data while it is collected), transfer T5 through cyber insurance, exploit O1–O3, research O4, accept O5."
+          },
+          {
+            "type": "evm",
+            "title": "Status at week 13: earned value analysis",
+            "intro": "A status check at the end of month 3, using hypothetical progress data, shows how the plan would track performance and react to a problem.",
+            "labels": [
+              "Start",
+              "M1",
+              "M2",
+              "M3",
+              "M4"
+            ],
+            "series": [
+              {
+                "name": "Planned value (PV)",
+                "display": "$359,812",
+                "values": [
+                  0,
+                  99546,
+                  220017,
+                  359812,
+                  462124
+                ]
+              },
+              {
+                "name": "Earned value (EV)",
+                "display": "$324,734",
+                "values": [
+                  0,
+                  97600,
+                  211500,
+                  324734,
+                  null
+                ]
+              },
+              {
+                "name": "Actual cost (AC)",
+                "display": "$341,719",
+                "values": [
+                  0,
+                  101500,
+                  222000,
+                  341719,
+                  null
+                ]
+              }
+            ],
+            "status": "Amber",
+            "status_text": " Slightly over budget and about 1 week behind, mainly because risk T1 (data gaps) occurred.",
+            "indices": [
+              {
+                "label": "CPI (EV ÷ AC)",
+                "value": "0.95",
+                "target": 0.95,
+                "meaning": "Each $1 spent buys $0.95 of work"
+              },
+              {
+                "label": "SPI (EV ÷ PV)",
+                "value": "0.90",
+                "target": 0.95,
+                "meaning": "Work runs at 90% of the planned pace"
+              },
+              {
+                "label": "EAC, if the trend continues",
+                "value": "$1.94M",
+                "target": 0,
+                "meaning": "Still inside the CA$2M budget"
+              },
+              {
+                "label": "TCPI",
+                "value": "1.01",
+                "target": 0,
+                "meaning": "Efficiency needed to finish on budget"
+              }
+            ],
+            "note": "Recovery: escalate to the sponsor within 24 hours, add a data engineer for 2 weeks (about $8,600) and overlap the next critical task, so the project still finishes in week 52."
+          },
+          {
             "type": "progress",
-            "title": "Where the project stands",
-            "intro": "Part A is complete. Part B turns the charter into a full project plan, presented in December 2026.",
+            "title": "How the project came together",
+            "intro": "Three deliverables over the term, from the proposal to the full project plan.",
             "items": [
               {
                 "status": "done",
@@ -2016,19 +2733,19 @@
                 ]
               },
               {
-                "status": "current",
-                "date": "Due December 2026",
+                "status": "done",
+                "date": "December 2026",
                 "title": "Part B: the full project plan",
-                "text": "Schedule, resources, budget, risk and performance tracking for the whole project.",
+                "text": "Schedule, resources, budget, communications, quality, risks and an earned value status report, with conclusions and recommendations.",
                 "chips": [
                   "Stakeholder matrix",
                   "Network diagram & critical path",
-                  "RAM & resource histogram",
+                  "RACI matrix & resource histogram",
                   "Budget & S-curve",
                   "Communications matrix",
                   "Gantt & milestones",
-                  "Earned value analysis (CPI, SPI)",
-                  "Quality metrics",
+                  "Earned value analysis",
+                  "14 quality metrics",
                   "Risk register & EMV"
                 ]
               }
@@ -2037,22 +2754,219 @@
         ]
       },
       "approach": [],
-      "insights": [],
-      "recommendations": [],
+      "insights": [
+        "Strong strategic fit: each of the 10 project capabilities strongly supports at least one of RBC's three strategic objectives (innovation, risk management, Canada).",
+        "The schedule is achievable but tight: 52 weeks meets the 12-month limit, but 20 of the 29 activities are critical.",
+        "The budget fits exactly: a $1,740,990 base cost plus the $104,000 contingency and $155,010 management reserves equals CA$2,000,000.",
+        "The biggest risks come early: data quality, model accuracy and system integration, all on the critical path.",
+        "Analysts decide success: every high-risk alert needs an analyst's review, so training and involvement are essential.",
+        "Performance is measurable: 5 SMART objectives, 12 balanced-scorecard KPIs and 14 quality metrics, plus 13 planned communications that reach all 17 stakeholders."
+      ],
+      "recommendations": [
+        "Approve the project at CA$2,000,000 and 52 weeks, holding the contingency and management reserves as planned.",
+        "Fix data quality first: check data while it is collected and agree cleaning rules before cleaning starts (T1 has the highest EMV).",
+        "Recover the one-week slip: add a data engineer for 2 weeks and review CPI and SPI weekly until both are at least 0.95.",
+        "Involve Compliance, Privacy and Model Risk Management from planning; OSFI Guideline E-23 on model risk takes effect May 1, 2027.",
+        "Smooth the month-6 peak by moving non-critical work into its slack (reports: 6 weeks; user guide and training materials: 11 weeks).",
+        "Keep humans in the loop: an analyst reviews every high-risk alert, and model accuracy is checked every quarter."
+      ],
       "improvements": [],
       "section_order": [
         "problem",
         "story",
+        "visuals",
+        "insights",
+        "recommendations",
         "tools",
         "links"
       ],
       "hide_sections": [
         "dataset",
         "approach",
-        "visuals",
-        "insights",
-        "recommendations",
         "next"
+      ],
+      "visuals_title": "Resources and budget",
+      "visuals_intro": "Hover over any chart to see the numbers, or switch to the table view.",
+      "charts": [
+        {
+          "type": "bar",
+          "title": "Man-hours per month",
+          "labels": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8",
+            "M9",
+            "M10",
+            "M11",
+            "M12"
+          ],
+          "category_title": "Project month",
+          "decimals": 0,
+          "highlight": 5,
+          "series": [
+            {
+              "name": "Man-hours",
+              "values": [
+                365,
+                552,
+                767,
+                470,
+                749,
+                1086,
+                584,
+                527,
+                732,
+                749,
+                768,
+                722
+              ]
+            }
+          ],
+          "caption": "8,071 hours in total. The peak in month 6 (1,086 hours) is when model testing, dashboards, API integration and training materials overlap."
+        },
+        {
+          "type": "line",
+          "title": "S-curve: cumulative budget ($K)",
+          "labels": [
+            "Start",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8",
+            "M9",
+            "M10",
+            "M11",
+            "M12"
+          ],
+          "category_title": "Project month",
+          "prefix": "$",
+          "unit": "K",
+          "decimals": 0,
+          "series": [
+            {
+              "name": "Cost baseline (incl. contingency)",
+              "values": [
+                0,
+                99.5,
+                220.0,
+                359.8,
+                462.1,
+                759.8,
+                991.7,
+                1133.4,
+                1274.6,
+                1428.8,
+                1565.8,
+                1707.4,
+                1845.0
+              ]
+            },
+            {
+              "name": "Total budget (incl. management reserve)",
+              "values": [
+                0,
+                107.9,
+                238.5,
+                390.0,
+                501.0,
+                823.6,
+                1075.1,
+                1228.7,
+                1381.7,
+                1548.9,
+                1697.4,
+                1850.8,
+                2000.0
+              ]
+            }
+          ],
+          "caption": "A slow start for planning and data work, the steepest rise in months 5–6 (platform licence, model training), and more than half the baseline spent by month 6."
+        },
+        {
+          "type": "bar",
+          "horizontal": true,
+          "size": "tall",
+          "title": "Where the $2M goes ($K)",
+          "labels": [
+            "Labour",
+            "Cloud & environments",
+            "Software & licences",
+            "Management reserve",
+            "Data",
+            "Equipment, facilities & change",
+            "Contingency reserve",
+            "Security & risk"
+          ],
+          "highlight": 0,
+          "category_title": "Category",
+          "prefix": "$",
+          "unit": "K",
+          "decimals": 0,
+          "series": [
+            {
+              "name": "Budget",
+              "values": [
+                903.1,
+                268.0,
+                231.4,
+                155.0,
+                151.0,
+                112.5,
+                104.0,
+                75.0
+              ]
+            }
+          ],
+          "caption": "Labour (8,071 hours across 10 roles) is about half of the base cost of $1,740,990."
+        },
+        {
+          "type": "bar",
+          "horizontal": true,
+          "size": "tall",
+          "title": "Planned hours by role",
+          "labels": [
+            "Project Manager",
+            "Data Scientist / ML Engineer",
+            "QA / Test Analyst",
+            "Data Engineer",
+            "Credit Risk Analyst",
+            "Integration / API Developer",
+            "Business Analyst",
+            "Trainer / Change Lead",
+            "BI / Dashboard Developer",
+            "Security & Compliance"
+          ],
+          "highlight": 0,
+          "category_title": "Role",
+          "decimals": 0,
+          "series": [
+            {
+              "name": "Hours",
+              "values": [
+                1950,
+                1162,
+                956,
+                881,
+                816,
+                675,
+                562,
+                469,
+                412,
+                188
+              ]
+            }
+          ],
+          "caption": "The Project Manager is full-time for all 52 weeks. Hours = weeks on each activity × allocation × 37.5 hours a week."
+        }
       ]
     },
     {

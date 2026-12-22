@@ -103,8 +103,8 @@ const covers = [
   },
   {
     id: 'ai-credit-risk-monitoring-project-plan',
-    alt: 'Cover: Spot risky loans before they go bad. A risk line rising past an alert threshold.',
-    spec: { bg: P.deepOlive, ink: '#FFFFFF', sub: P.lemon, chip: P.peony, chipInk: P.plum, glow: P.lemon, kicker: 'Project plan · In progress', lines: ['Spot risky loans', 'before they', 'go bad'], size: 76, note: 'A CA$2M AI early-warning plan' },
+    alt: 'Cover: A CA$2M plan to spot risky loans before they go bad. A risk line rising past an alert threshold.',
+    spec: { bg: P.deepOlive, ink: '#FFFFFF', sub: P.lemon, chip: P.peony, chipInk: P.plum, glow: P.lemon, kicker: 'Project management', lines: ['Spot risky loans', 'before they', 'go bad'], size: 76, note: 'A 52-week, CA$2M plan, start to finish' },
     visual: (() => {
       let v = `<path d="M720 260H1130" stroke="${P.peony}" stroke-width="3" stroke-dasharray="12 10"/>`;
       v += T(720, 240, 'Alert threshold', { size: 19, weight: 600, fill: P.peony });

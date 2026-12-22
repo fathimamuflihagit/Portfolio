@@ -19,7 +19,7 @@
  * ---------------------------------------------------------------------------
  */
 
-import { el, isTodo, safeUrl, prefersReducedMotion } from './projects.js?v=20261128e';
+import { el, isTodo, safeUrl, prefersReducedMotion } from './projects.js?v=20261222a';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MODE_KEY = 'story-mode';
@@ -570,7 +570,20 @@ function treeBlock(block) {
             { class: 'wbs__l3' },
             el('p', { class: 'wbs__l3-name' }, el('span', { class: 'wbs__code', text: l3.code }), l3.name),
             (l3.children || []).length
-              ? el('ul', { class: 'wbs__l4s' }, l3.children.map((l4) => el('li', { class: 'wbs__l4' }, el('span', { class: 'wbs__code', text: l4.code }), l4.name)))
+              ? el(
+                  'ul',
+                  { class: 'wbs__l4s' },
+                  l3.children.map((l4) =>
+                    el(
+                      'li',
+                      { class: 'wbs__l4' },
+                      el('span', { class: 'wbs__l4-row' }, el('span', { class: 'wbs__code', text: l4.code }), l4.name),
+                      (l4.children || []).length
+                        ? el('ul', { class: 'wbs__l5s' }, l4.children.map((l5) => el('li', { class: 'wbs__l5' }, el('span', { class: 'wbs__code', text: l5.code }), l5.name)))
+                        : null
+                    )
+                  )
+                )
               : null
           )
         )
@@ -662,7 +675,240 @@ function progressBlock(block) {
   return wrap;
 }
 
-const RENDERERS = { chapter: chapterBlock, flow: flowBlock, decisions: decisionsBlock, budget: budgetBlock, matrix: matrixBlock, split: splitBlock, checklist: checklistBlock, evidence: evidenceBlock, cards: cardsBlock, tree: treeBlock, scorecard: scorecardBlock, progress: progressBlock };
+/** A Gantt chart: activities by phase, critical path, slack and milestones. */
+function ganttBlock(block) {
+  const weeks = Number(block.weeks) || 52;
+  const pct = (w) => `${((w / weeks) * 100).toFixed(3)}%`;
+  const ticks = block.ticks || [0, 13, 26, 39, weeks];
+  const grid = el('div', { class: 'sgantt__grid', 'aria-hidden': 'true' }, ticks.map((w) => {
+    const line = el('span', { class: 'sgantt__tick' }, el('span', { class: 'sgantt__tick-label', text: `Wk ${w}` }));
+    line.style.left = pct(w);
+    return line;
+  }));
+  const rows = [];
+  let n = 0;
+  (block.phases || []).forEach((phase) => {
+    rows.push(el('div', { class: 'sgantt__phase', role: 'row' }, el('span', { role: 'rowheader', text: `${phase.code}  ${phase.name}` })));
+    (phase.activities || []).forEach((a) => {
+      const bar = el('span', { class: `sgantt__bar${a.critical ? ' is-critical' : ''}`, title: `${a.id} ${a.name}: weeks ${a.es}–${a.es + a.dur}${a.slack ? `, ${a.slack} wk slack` : ', critical'}` });
+      bar.style.left = pct(a.es);
+      bar.style.width = pct(a.dur);
+      bar.style.setProperty('--i', String(n));
+      const slack = a.slack ? el('span', { class: 'sgantt__slack' }) : null;
+      if (slack) {
+        slack.style.left = pct(a.es + a.dur);
+        slack.style.width = pct(a.slack);
+      }
+      n += 1;
+      rows.push(
+        el(
+          'div',
+          { class: 'sgantt__row', role: 'row' },
+          el('span', { class: 'sgantt__label', role: 'rowheader' }, el('b', { text: a.id }), ` ${a.name}`),
+          el('span', { class: 'sgantt__track', role: 'cell' }, slack, bar, el('span', { class: 'sr-only', text: `Weeks ${a.es} to ${a.es + a.dur}${a.critical ? ', on the critical path' : `, ${a.slack} weeks of slack`}` }))
+        )
+      );
+    });
+  });
+  const milestones = el(
+    'div',
+    { class: 'sgantt__row sgantt__row--ms', role: 'row' },
+    el('span', { class: 'sgantt__label', role: 'rowheader' }, el('b', { text: '◆' }), ' Milestones'),
+    el(
+      'span',
+      { class: 'sgantt__track', role: 'cell' },
+      (block.milestones || []).map((m, i) => {
+        const dot = el('span', { class: 'sgantt__ms', title: `Week ${m.week}: ${m.name}` }, el('span', { class: 'sr-only', text: `Week ${m.week}: ${m.name}. ` }));
+        dot.style.left = pct(m.week);
+        dot.style.setProperty('--i', String(i));
+        return dot;
+      })
+    )
+  );
+  const chart = el('div', { class: 'sgantt__chart', role: 'table', 'aria-label': block.title || 'Gantt chart' }, grid, milestones, ...rows);
+  const wrap = el(
+    'section',
+    { class: 'sgantt', 'aria-label': block.title || 'Schedule' },
+    el('h3', { class: 'story-title', text: block.title }),
+    say(block.intro, 'p', 'story-lead'),
+    el(
+      'ul',
+      { class: 'sgantt__legend' },
+      el('li', null, el('i', { class: 'is-critical' }), 'Critical (no slack)'),
+      el('li', null, el('i'), 'Has slack'),
+      el('li', null, el('i', { class: 'is-slack' }), 'Slack'),
+      el('li', null, el('i', { class: 'is-ms' }), 'Milestone')
+    ),
+    el('div', { class: 'sgantt__scroll', tabindex: '0', role: 'region', 'aria-label': 'Gantt chart (scrolls sideways on small screens)' }, chart),
+    say(block.note, 'p', 'story-note')
+  );
+  onFirstView(wrap, () => wrap.classList.add('is-in'), 0.15);
+  return wrap;
+}
+
+/** A power/interest grid: stakeholders placed in four quadrants. */
+function quadrantBlock(block) {
+  const order = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+  const quads = order.map((slot) => (block.quadrants || []).find((q) => q.slot === slot) || { slot, name: '', items: [] });
+  const wrap = el(
+    'section',
+    { class: 'quad', 'aria-label': block.title || 'Stakeholders' },
+    el('h3', { class: 'story-title', text: block.title }),
+    say(block.intro, 'p', 'story-lead'),
+    el(
+      'div',
+      { class: 'quad__frame' },
+      el('span', { class: 'quad__axis quad__axis--y', 'aria-hidden': 'true', text: block.y_label || 'Influence ↑' }),
+      el(
+        'div',
+        { class: 'quad__grid' },
+        quads.map((q, i) =>
+          el(
+            'div',
+            { class: `quad__cell quad__cell--${q.slot}` },
+            el('p', { class: 'quad__name' }, el('span', { text: q.name }), el('span', { class: 'quad__count', text: String((q.items || []).length) })),
+            say(q.how, 'p', 'quad__how'),
+            el('ul', { class: 'quad__chips' }, (q.items || []).map((item, j) => {
+              const chip = el('li', { class: 'quad__chip' }, el('b', { text: item.id }), ` ${item.name}`);
+              chip.style.setProperty('--i', String(i * 4 + j));
+              return chip;
+            }))
+          )
+        )
+      ),
+      el('span', { class: 'quad__axis quad__axis--x', 'aria-hidden': 'true', text: block.x_label || 'Interest →' })
+    ),
+    say(block.note, 'p', 'story-note')
+  );
+  onFirstView(wrap, () => wrap.classList.add('is-in'), 0.2);
+  return wrap;
+}
+
+/** A risk register: probability × impact heat map and the contingency reserve sum. */
+function risksBlock(block) {
+  const levels = ['Very low', 'Low', 'Medium', 'High', 'Very high'];
+  const band = (score) => (score >= 12 ? 'high' : score >= 5 ? 'medium' : 'low');
+  const cells = [];
+  for (let p = 5; p >= 1; p -= 1) {
+    cells.push(el('span', { class: 'heat__ylab', text: levels[p - 1] }));
+    for (let im = 1; im <= 5; im += 1) {
+      const here = (block.items || []).filter((r) => r.p === p && r.i === im);
+      cells.push(
+        el(
+          'span',
+          { class: `heat__cell is-${band(p * im)}` },
+          el('span', { class: 'heat__score', 'aria-hidden': 'true', text: String(p * im) }),
+          here.map((r) => el('span', { class: `heat__chip ${r.id.startsWith('O') ? 'is-opp' : 'is-threat'}`, title: r.name, text: r.id }))
+        )
+      );
+    }
+  }
+  cells.push(el('span'));
+  levels.forEach((l) => cells.push(el('span', { class: 'heat__xlab', text: l })));
+  const threats = (block.items || []).filter((r) => r.id.startsWith('T'));
+  const opps = (block.items || []).filter((r) => r.id.startsWith('O'));
+  const sum = (list) => list.reduce((t, r) => t + (r.emv || 0), 0);
+  const money = (v) => `${v < 0 ? '−' : ''}$${Math.abs(Math.round(v)).toLocaleString('en-CA')}`;
+  const tSum = sum(threats);
+  const oSum = sum(opps);
+  const max = Math.max(tSum, 1);
+  const bar = (label, value, cls) => {
+    const b = el('span', { class: `cr__bar ${cls}` });
+    b.style.setProperty('--w', `${((Math.abs(value) / max) * 100).toFixed(1)}%`);
+    return el('div', { class: 'cr__row' }, el('span', { class: 'cr__label', text: label }), el('span', { class: 'cr__track' }, b), el('b', { class: 'cr__value', text: money(value) }));
+  };
+  const list = (title, items, cls) =>
+    el(
+      'div',
+      { class: 'riskl' },
+      el('p', { class: 'riskl__title', text: title }),
+      el('ul', null, items.map((r) => el('li', null, el('span', { class: `heat__chip ${cls}`, text: r.id }), el('span', { class: 'riskl__name', text: r.name }), el('span', { class: 'riskl__emv', text: money(r.emv) }))))
+    );
+  const wrap = el(
+    'section',
+    { class: 'risks', 'aria-label': block.title || 'Risks' },
+    el('h3', { class: 'story-title', text: block.title }),
+    say(block.intro, 'p', 'story-lead'),
+    el(
+      'div',
+      { class: 'risks__top' },
+      el(
+        'div',
+        { class: 'heat', role: 'img', 'aria-label': `Probability and impact matrix: ${(block.items || []).map((r) => `${r.id} ${r.name}, score ${r.p * r.i}`).join('; ')}` },
+        el('div', { class: 'heat__grid' }, cells),
+        el('div', { class: 'heat__cap', 'aria-hidden': 'true' }, el('span', { text: 'Rows: probability' }), el('span', { text: 'Columns: impact →' }))
+      ),
+      el(
+        'div',
+        { class: 'cr' },
+        el('p', { class: 'riskl__title', text: block.cr_title || 'Contingency reserve' }),
+        bar('Threats (EMV)', tSum, 'is-threat'),
+        bar('Opportunities (EMV)', -oSum, 'is-opp'),
+        bar('Contingency reserve', tSum - oSum, 'is-cr'),
+        say(block.cr_note, 'p', 'budget__note')
+      )
+    ),
+    el('div', { class: 'risks__lists' }, list('Threats', threats, 'is-threat'), list('Opportunities', opps, 'is-opp')),
+    say(block.note, 'p', 'story-note')
+  );
+  onFirstView(wrap, () => wrap.classList.add('is-in'), 0.2);
+  return wrap;
+}
+
+/** Earned value: PV, EV and AC over time, CPI and SPI, and the verdict. */
+function evmBlock(block) {
+  const labels = block.labels || [];
+  const series = block.series || [];
+  const W = 560, H = 250, pad = { l: 64, r: 16, t: 16, b: 34 };
+  const maxV = Math.max(...series.flatMap((s) => s.values.filter((v) => v != null)));
+  const x = (i) => pad.l + (i / Math.max(1, labels.length - 1)) * (W - pad.l - pad.r);
+  const y = (v) => H - pad.b - (v / maxV) * (H - pad.t - pad.b);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class', 'evm__svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', series.map((s) => `${s.name}: ${s.values.map((v, i) => (v == null ? '' : `${labels[i]} ${Math.round(v / 1000)}k`)).filter(Boolean).join(', ')}`).join('. '));
+  let inner = '';
+  [0, 0.5, 1].forEach((f) => {
+    const v = maxV * f;
+    inner += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" class="evm__grid"/><text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end" class="evm__axis">$${Math.round(v / 1000)}k</text>`;
+  });
+  labels.forEach((l, i) => (inner += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" class="evm__axis">${l}</text>`));
+  series.forEach((s, k) => {
+    const pts = s.values.map((v, i) => (v == null ? null : [x(i), y(v)])).filter(Boolean);
+    inner += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('')}" class="evm__line evm__line--${k}" pathLength="1"/>`;
+    const last = pts[pts.length - 1];
+    inner += `<circle cx="${last[0]}" cy="${last[1]}" r="5" class="evm__dot evm__dot--${k}"/>`;
+  });
+  svg.innerHTML = inner;
+  const legend = el('ul', { class: 'evm__legend' }, series.map((s, k) => el('li', null, el('i', { class: `evm__key evm__key--${k}` }), `${s.name} `, el('b', { text: s.display || '' }))));
+  const tiles = el(
+    'dl',
+    { class: 'evm__tiles' },
+    (block.indices || []).map((t) => {
+      const ok = Number(t.value) >= Number(t.target || 1);
+      return el('div', { class: `evm__tile${ok ? ' is-ok' : ' is-warn'}` }, el('dt', { text: t.label }), el('dd', { text: t.value }), say(t.meaning, 'dd', 'evm__meaning'));
+    })
+  );
+  const wrap = el(
+    'section',
+    { class: 'evm', 'aria-label': block.title || 'Earned value' },
+    el('h3', { class: 'story-title', text: block.title }),
+    say(block.intro, 'p', 'story-lead'),
+    el(
+      'div',
+      { class: 'evm__body' },
+      el('figure', { class: 'evm__chart' }, svg, legend),
+      el('div', { class: 'evm__side' }, el('p', { class: 'evm__status' }, el('span', { class: 'evm__light', 'aria-hidden': 'true' }), el('b', { text: block.status || '' }), say(block.status_text, 'span')), tiles)
+    ),
+    say(block.note, 'p', 'story-note')
+  );
+  onFirstView(wrap, () => wrap.classList.add('is-in'), 0.25);
+  return wrap;
+}
+
+const RENDERERS = { chapter: chapterBlock, flow: flowBlock, decisions: decisionsBlock, budget: budgetBlock, matrix: matrixBlock, split: splitBlock, checklist: checklistBlock, evidence: evidenceBlock, cards: cardsBlock, tree: treeBlock, scorecard: scorecardBlock, progress: progressBlock, gantt: ganttBlock, quadrant: quadrantBlock, risks: risksBlock, evm: evmBlock };
 
 /** Builds the whole story, with the plain / technical switch at the top. */
 export function renderStory(story) {

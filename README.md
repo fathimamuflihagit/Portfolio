@@ -506,9 +506,13 @@ Text is normally one string. Optionally, any text can have two versions, `{ "pla
 | `checklist` | Requirements, each ticked with how it was met | `items` (`need`, `how`) |
 | `evidence` | Original images that open full size | `items` (`image`, `alt`, `caption`, `wide`) |
 | `cards` | Big-number cards, for example SMART objectives | `items` (`icon`, `value`, `title`, `text`) |
-| `tree` | A work breakdown structure | `root` (`code`, `name`), `branches` (`code`, `name`, `children`, each with their own `children`), optional `legend` |
+| `tree` | A work breakdown structure | `root` (`code`, `name`), `branches` (`code`, `name`, `children`, each with their own `children`, down to level 5), optional `legend` |
 | `scorecard` | A balanced scorecard: vision in the middle, four perspectives around it | `vision`, `perspectives` (`name`, `icon`, `aim`, `rows`: `objective`, `kpi`, `target`) |
 | `progress` | Where a project stands, as a timeline | `items` (`status`: `done`, `current` or `next`; `date`, `title`, `text`, `chips`) |
+| `gantt` | An animated Gantt chart with the critical path, slack and milestones | `weeks`, `phases` (`code`, `name`, `activities`: `id`, `name`, `es` start week, `dur`, `slack`, `critical`), `milestones` (`week`, `name`) |
+| `quadrant` | A 2 × 2 grid, for example stakeholder power and interest | `quadrants` (`slot`: `top-left`, `top-right`, `bottom-left` or `bottom-right`; `name`, `how`, `items`: `id`, `name`), `x_label`, `y_label` |
+| `risks` | A probability × impact heat map, risk lists and the contingency reserve sum | `items` (`id` starting T for threats or O for opportunities, `name`, `p` and `i` from 1 to 5, `emv`), `cr_title`, `cr_note` |
+| `evm` | Earned value: a PV / EV / AC line chart, status and index tiles | `labels`, `series` (`name`, `display`, `values`), `status`, `status_text`, `indices` (`label`, `value`, `target`, `meaning`) |
 
 Icons available for `icon` fields (including `region.icon` on a flow): store, file, upload, bucket, gear, catalog, search, chart, people, shield, key, log, lock, maple, dollar, clock, check, layers, model, formula, target, bell, growth.
 
