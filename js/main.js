@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261224a';
+} from './projects.js?v=20261224b';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -57,7 +57,7 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f6f7fb');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#120a24' : '#fcfaff');
     if (save) {
       try {
         localStorage.setItem('theme', theme);
@@ -1119,12 +1119,9 @@ function initBackground() {
     { token: '--series-1', base: 0.42, amp: 0.05, speed: 1, phase: 0.4, width: 1.6, alpha: 0.3, rise: 0.12 },
     { token: '--series-2', base: 0.74, amp: 0.05, speed: 0.7, phase: 2.6, width: 1.6, alpha: 0.28, rise: 0.14 },
   ]
-  const glowSpecs = [
-    { token: '--brand-2', x: 0.85, y: 0.18, r: 0.42, sx: 0.05, sy: 0.04, alpha: 0.28 },
-    { token: '--aqua', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
-    { token: '--violet', x: 0.55, y: 0.95, r: 0.38, sx: 0.06, sy: 0.03, alpha: 0.22 },
-  ];
-  const pointTokens = ['--series-1', '--series-2', '--violet', '--brand-2', '--slate', '--amber', '--aqua', '--brand'];
+  // The colour glows now come from the CSS aurora layer behind the canvas.
+  const glowSpecs = []
+  const pointTokens = ['--series-1', '--series-2', '--violet', '--brand-2', '--slate', '--amber', '--hot', '--brand'];
   let width = 0;
   let height = 0;
   let colors = {};
@@ -1298,7 +1295,7 @@ function initBackground() {
       ctx.beginPath();
       ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * 2);
       ctx.lineWidth = r * 0.22;
-      ctx.strokeStyle = hexA(colors['--aqua'], 0.6);
+      ctx.strokeStyle = hexA(colors['--hot'], 0.6);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * (1 + value));
@@ -1472,7 +1469,7 @@ function renderHeroDashboard(site, projects) {
   svg.setAttribute('class', 'dash__line');
   svg.setAttribute('aria-hidden', 'true');
   const last = pts[pts.length - 1] || [0, 0];
-  svg.innerHTML = `<defs><linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--aqua)" stop-opacity="0.35"/><stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/></linearGradient></defs>
+  svg.innerHTML = `<defs><linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hot)" stop-opacity="0.35"/><stop offset="1" stop-color="var(--hot)" stop-opacity="0"/></linearGradient></defs>
     <path class="dash__area" d="${area}" fill="url(#dashFill)"/>
     <path class="dash__path" d="${line}" pathLength="1"/>
     <circle class="dash__end" cx="${last[0]}" cy="${last[1]}" r="4"/>
@@ -1485,7 +1482,7 @@ function renderHeroDashboard(site, projects) {
   donut.setAttribute('class', 'dash__donut');
   donut.setAttribute('aria-hidden', 'true');
   let offset = 0;
-  const segs = [['Completed', 'var(--aqua)'], ['In progress', 'var(--brand)'], ['Planned', 'var(--line-strong)']];
+  const segs = [['Completed', 'var(--hot)'], ['In progress', 'var(--brand)'], ['Planned', 'var(--line-strong)']];
   donut.innerHTML = segs
     .map(([key, color], i) => {
       const share = (status[key] || 0) / total;
@@ -1574,10 +1571,32 @@ function initSpotlight() {
   }, { passive: true });
 }
 
+/** A slow ribbon of tool names under the hero (decorative). */
+function renderMarquee(site) {
+  const host = $('#marquee');
+  if (!host) return;
+  const names = [];
+  ((site.skills || {}).groups || []).forEach((g) => (g.tools || []).forEach((t) => names.push(t.name)));
+  if (!names.length) return;
+  const row = () => el('ul', { class: 'marquee__row' }, names.map((n) => el('li', null, el('span', { class: 'marquee__dot' }), n)));
+  host.replaceChildren(el('div', { class: 'marquee__track' }, row(), row()));
+}
+
+/** The hero photo, shown only once person.photo is set in data/site.json. */
+function renderHeroPhoto(site) {
+  const src = safeUrl(site.person?.photo);
+  const inner = $('#hero-inner');
+  if (!src || !inner || $('.hero__photo', inner)) return;
+  const img = el('img', { class: 'hero__photo', src, alt: site.person.photo_alt || site.person.name || '', width: 88, height: 88, decoding: 'async' });
+  inner.prepend(el('div', { class: 'hero__photo-wrap' }, img));
+}
+
 function initHome(data) {
   const { site, projects } = data;
   renderHero(site);
+  renderHeroPhoto(site);
   renderHeroDashboard(site, projects);
+  renderMarquee(site);
   renderStats(site, projects);
   renderAbout(site);
   renderRecruiterFacts(site);

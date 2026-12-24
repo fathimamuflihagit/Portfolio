@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="Aspiring data analyst turning messy data into clear business decisions. Available for co-op from May 2027.">
   <meta name="twitter:image" content="https://fathimamuflihagit.github.io/Portfolio/assets/img/og-image.png">
 
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#fcfaff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -46,12 +46,14 @@
   </script>
 
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261224a">
-  <link rel="modulepreload" href="js/projects.js?v=20261224a">
-  <script type="module" src="js/main.js?v=20261224a"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261224b">
+  <link rel="modulepreload" href="js/projects.js?v=20261224b">
+  <script type="module" src="js/main.js?v=20261224b"></script>
 </head>
 
 <body data-page="home">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -133,6 +135,9 @@
         <aside class="hero__dash" id="hero-dash" aria-label="Portfolio at a glance"></aside>
       </div>
     </section>
+
+    <!-- Tools ribbon (decorative; the Skills section lists the same tools) -->
+    <div class="marquee" id="marquee" aria-hidden="true"></div>
 
     <!-- 2. Quick stats (counted from the data files) -->
     <section class="stats" aria-label="At a glance">

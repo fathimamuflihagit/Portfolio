@@ -14,26 +14,46 @@ const P = {
   sky: '#22D3C5', thunder: '#5B6785', peony: '#A5AEFF', plum: '#2B3590', linen: '#E6E9F2', olive: '#A78BFA', lemon: '#FFB547',
   deepThunder: '#0B1020', deepOlive: '#0B1020', rose: '#FF6B8B', blue: '#6C7CFF', cream: '#F6F7FB', ink: '#0F1426',
 };
+// Every project has its own vivid gradient (deep enough for white text).
+const GRADS = {
+  'rocky-mountain-bikes-power-bi': ['#be185d', '#ea580c'],
+  'retailco-aws-analytics-architecture': ['#1e3a8a', '#7c3aed'],
+  'corner-cup-store-performance': ['#7c2d12', '#c2410c'],
+  'ai-credit-risk-monitoring-project-plan': ['#4c1d95', '#be185d'],
+  'freshmart-predictive-analytics': ['#065f46', '#0e7490'],
+  'retail-sales-dashboard': ['#1e40af', '#0e7490'],
+  'customer-churn-analysis': ['#86198f', '#db2777'],
+  'marketing-campaign-roi': ['#c2410c', '#be185d'],
+  'stock-portfolio-tracker': ['#064e3b', '#3f6212'],
+  'ttc-bus-delays': ['#991b1b', '#c2410c'],
+  'hr-attrition-analytics': ['#5b21b6', '#a21caf'],
+  'delivery-performance': ['#78350f', '#a16207'],
+  'ecommerce-database-design': ['#312e81', '#0369a1'],
+  'aws-data-pipeline': ['#115e59', '#4338ca'],
+};
 // Each cover keeps its own accent (from its old background) on one shared midnight base.
 const ACCENT = { '#2B3590': '#6C7CFF', '#0B1020': '#22D3C5', '#E6E9F2': '#A78BFA', '#22D3C5': '#22D3C5', '#A5AEFF': '#A5AEFF', '#FFB547': '#FFB547', '#A78BFA': '#A78BFA' };
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const W = 1200, H = 675;
 
-function frame(spec, visual) {
-  const accent = spec.accent || ACCENT[spec.bg] || '#6C7CFF';
-  const bg = '#0B1020', ink = '#FFFFFF', sub = '#A9B2CC', chip = accent, chipInk = '#0B1020', glow = accent;
+function frame(spec, visual, id) {
+  const [g1, g2] = GRADS[id] || ['#4c1d95', '#be185d'];
+  const accent = '#FFFFFF';
+  const bg = 'url(#bgGrad)', ink = '#FFFFFF', sub = 'rgba(255,255,255,0.82)', chip = '#FFFFFF', chipInk = g1, glow = '#FFFFFF';
   const { kicker, lines, note } = spec;
   const size = spec.size || (lines.some((l) => l.length > 15) ? 72 : 84);
   const lh = size * 1.04;
   const top = 250 - ((lines.length - 2) * lh) / 2;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
-  s += `<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${glow}" stop-opacity="0.55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${glow}" stop-opacity="0.55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>`;
+  s += `<linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient>`;
+  s += `<radialGradient id="shade" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.35"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient></defs>`;
   s += `<rect width="${W}" height="${H}" fill="${bg}"/>`;
-  s += `<circle cx="930" cy="330" r="460" fill="url(#g)" opacity="0.75"/>`;
-  s += `<circle cx="80" cy="700" r="380" fill="url(#g)" opacity="0.25"/>`;
+  s += `<circle cx="980" cy="60" r="520" fill="url(#g)" opacity="0.28"/>`;
+  s += `<circle cx="60" cy="760" r="520" fill="url(#shade)" opacity="0.9"/>`;
   // glass panel behind the chart
-  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>`;
+  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#0B1020" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.22"/>`;
   // accent line under the headline area
   s += `<rect x="70" y="${H - 40}" width="120" height="5" rx="2.5" fill="${accent}"/>`;
   // dotted plotting grid on the right
@@ -287,7 +307,7 @@ const covers = [
 ];
 
 for (const c of covers) {
-  const svg = frame(c.spec, c.visual);
+  const svg = frame(c.spec, c.visual, c.id);
   await sharp(Buffer.from(svg)).webp({ quality: 86, effort: 6 }).toFile(`${OUT}${c.id}.webp`);
 }
 console.log('done', covers.length);
