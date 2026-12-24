@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261222b';
+} from './projects.js?v=20261224a';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -57,7 +57,7 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#17121f' : '#fbf8f2');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f6f7fb');
     if (save) {
       try {
         localStorage.setItem('theme', theme);
@@ -1113,16 +1113,18 @@ function initBackground() {
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const reduced = prefersReducedMotion();
+  // Project pages get a quieter version, so the case study stays the focus.
+  const quiet = canvas.classList.contains('bg-canvas--quiet');
   const lineSpecs = [
     { token: '--series-1', base: 0.42, amp: 0.05, speed: 1, phase: 0.4, width: 1.6, alpha: 0.3, rise: 0.12 },
     { token: '--series-2', base: 0.74, amp: 0.05, speed: 0.7, phase: 2.6, width: 1.6, alpha: 0.28, rise: 0.14 },
   ]
   const glowSpecs = [
-    { token: '--peony', x: 0.85, y: 0.18, r: 0.42, sx: 0.05, sy: 0.04, alpha: 0.28 },
-    { token: '--sky', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
-    { token: '--lemon', x: 0.55, y: 0.95, r: 0.38, sx: 0.06, sy: 0.03, alpha: 0.24 },
+    { token: '--brand-2', x: 0.85, y: 0.18, r: 0.42, sx: 0.05, sy: 0.04, alpha: 0.28 },
+    { token: '--aqua', x: 0.12, y: 0.75, r: 0.45, sx: 0.04, sy: 0.05, alpha: 0.26 },
+    { token: '--violet', x: 0.55, y: 0.95, r: 0.38, sx: 0.06, sy: 0.03, alpha: 0.22 },
   ];
-  const pointTokens = ['--series-1', '--series-2', '--olive', '--peony', '--thunder', '--lemon', '--sky', '--plum'];
+  const pointTokens = ['--series-1', '--series-2', '--violet', '--brand-2', '--slate', '--amber', '--aqua', '--brand'];
   let width = 0;
   let height = 0;
   let colors = {};
@@ -1175,8 +1177,8 @@ function initBackground() {
     const r = g.size / 2;
     const c1 = colors['--series-1'];
     const c2 = colors['--series-2'];
-    const c3 = colors['--lemon'];
-    const c4 = colors['--olive'];
+    const c3 = colors['--amber'];
+    const c4 = colors['--violet'];
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     if (g.type === 'donut' || g.type === 'pie') {
@@ -1226,7 +1228,7 @@ function initBackground() {
       ctx.moveTo(cx - r - 4, base);
       ctx.lineTo(cx + r + 4, base);
       ctx.lineWidth = 2;
-      ctx.strokeStyle = colors['--thunder'];
+      ctx.strokeStyle = colors['--slate'];
       ctx.stroke();
       return;
     }
@@ -1274,7 +1276,7 @@ function initBackground() {
       ctx.lineTo(cx + r, cy - r * 0.7);
       ctx.setLineDash([5, 6]);
       ctx.lineWidth = 2;
-      ctx.strokeStyle = colors['--plum'];
+      ctx.strokeStyle = colors['--brand'];
       ctx.stroke();
       ctx.setLineDash([]);
       for (let i = 0; i < 11; i++) {
@@ -1296,7 +1298,7 @@ function initBackground() {
       ctx.beginPath();
       ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * 2);
       ctx.lineWidth = r * 0.22;
-      ctx.strokeStyle = hexA(colors['--sky'], 0.6);
+      ctx.strokeStyle = hexA(colors['--aqua'], 0.6);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(cx, cy + r * 0.3, r * 0.85, Math.PI, Math.PI * (1 + value));
@@ -1307,7 +1309,7 @@ function initBackground() {
       ctx.moveTo(cx, cy + r * 0.3);
       ctx.lineTo(cx + Math.cos(ang) * r * 0.6, cy + r * 0.3 + Math.sin(ang) * r * 0.6);
       ctx.lineWidth = 3;
-      ctx.strokeStyle = colors['--plum'];
+      ctx.strokeStyle = colors['--brand'];
       ctx.stroke();
     }
   };
@@ -1324,7 +1326,7 @@ function initBackground() {
       const cy = (g.y + Math.cos(t * 0.07 + i) * g.sy) * height - (scroll * 0.05) % height;
       const r = g.r * Math.max(width, height);
       const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      grad.addColorStop(0, hexA(colors[g.token], g.alpha * (dark ? 0.55 : 1)));
+      grad.addColorStop(0, hexA(colors[g.token], g.alpha * (dark ? 0.85 : 0.75) * (quiet ? 0.6 : 1)));
       grad.addColorStop(1, hexA(colors[g.token], 0));
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
@@ -1370,7 +1372,7 @@ function initBackground() {
       const cy = (((raw + g.size) % span) + span) % span - g.size;
       if (cy < -g.size || cy > height + g.size) return;
       const cx = g.x * width + Math.cos(t * 0.2 + g.phase) * 8;
-      ctx.globalAlpha = (dark ? 0.3 : 0.26) * (width < 720 ? 0.7 : 1);
+      ctx.globalAlpha = (dark ? 0.3 : 0.24) * (width < 720 ? 0.7 : 1) * (quiet ? 0.6 : 1);
       drawGlyph(g, reduced ? 2 : t, cx, cy);
     });
     ctx.globalAlpha = 1;
@@ -1435,9 +1437,147 @@ function showLoadError(error) {
   main.replaceChildren(box);
 }
 
+/**
+ * Hero dashboard: a small "live" panel built from the portfolio's own data.
+ * KPI tiles count up, the revenue line (from the FreshMart project) draws
+ * itself, and the donut and bars grow in. It tilts gently with the pointer.
+ */
+function renderHeroDashboard(site, projects) {
+  const host = $('#hero-dash');
+  if (!host) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const completed = projects.filter((p) => p.status === 'Completed');
+  const status = { Completed: 0, 'In progress': 0, Planned: 0 };
+  projects.forEach((p) => (status[p.status] = (status[p.status] || 0) + 1));
+  const toolCount = {};
+  completed.forEach((p) => (p.tools || []).forEach((t) => (toolCount[t] = (toolCount[t] || 0) + 1)));
+  const tools = Object.entries(toolCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const certs = ((site.certifications || {}).items || []).filter((c) => c.status !== 'Planned').length;
+  const source = projects.find((p) => p.id === 'freshmart-predictive-analytics');
+  const revenue = source?.charts?.[0]?.series?.[0]?.values || [];
+
+  const kpi = (value, label, suffix = '') => {
+    const num = el('span', { class: 'dash__kpi-value', 'data-count': String(value), text: '0' });
+    return el('div', { class: 'dash__kpi' }, el('span', { class: 'dash__kpi-row' }, num, suffix ? el('span', { class: 'dash__kpi-suffix', text: suffix }) : null), el('span', { class: 'dash__kpi-label', text: label }));
+  };
+
+  // Line chart of real monthly revenue
+  const W = 320, H = 110, pad = 6;
+  const min = Math.min(...revenue), max = Math.max(...revenue);
+  const pts = revenue.map((v, i) => [pad + (i / Math.max(1, revenue.length - 1)) * (W - pad * 2), H - pad - ((v - min) / (max - min || 1)) * (H - pad * 2 - 10)]);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+  const area = pts.length ? `${line}L${pts[pts.length - 1][0].toFixed(1)} ${H}L${pts[0][0].toFixed(1)} ${H}Z` : '';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class', 'dash__line');
+  svg.setAttribute('aria-hidden', 'true');
+  const last = pts[pts.length - 1] || [0, 0];
+  svg.innerHTML = `<defs><linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--aqua)" stop-opacity="0.35"/><stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/></linearGradient></defs>
+    <path class="dash__area" d="${area}" fill="url(#dashFill)"/>
+    <path class="dash__path" d="${line}" pathLength="1"/>
+    <circle class="dash__end" cx="${last[0]}" cy="${last[1]}" r="4"/>
+    <circle class="dash__end-ring" cx="${last[0]}" cy="${last[1]}" r="4"/>`;
+
+  // Donut of projects by status
+  const total = Object.values(status).reduce((a, b) => a + b, 0) || 1;
+  const donut = document.createElementNS(NS, 'svg');
+  donut.setAttribute('viewBox', '0 0 100 100');
+  donut.setAttribute('class', 'dash__donut');
+  donut.setAttribute('aria-hidden', 'true');
+  let offset = 0;
+  const segs = [['Completed', 'var(--aqua)'], ['In progress', 'var(--brand)'], ['Planned', 'var(--line-strong)']];
+  donut.innerHTML = segs
+    .map(([key, color], i) => {
+      const share = (status[key] || 0) / total;
+      const seg = `<circle class="dash__seg" style="--d:${i * 0.15}s;--dash:${Math.max(0, share * 100 - 1.5).toFixed(2)} 100" cx="50" cy="50" r="38" fill="none" stroke="${color}" stroke-width="12" pathLength="100" stroke-dashoffset="${(-offset * 100).toFixed(2)}" transform="rotate(-90 50 50)"/>`;
+      offset += share;
+      return seg;
+    })
+    .join('');
+  const legend = el('ul', { class: 'dash__legend' }, segs.map(([key, color]) => {
+    const dot = el('i');
+    dot.style.background = color;
+    return el('li', null, dot, `${key} `, el('b', { text: String(status[key] || 0) }));
+  }));
+
+  // Bars: completed projects per tool
+  const topCount = tools.length ? tools[0][1] : 1;
+  const bars = el('ul', { class: 'dash__bars' }, tools.map(([name, n], i) => {
+    const bar = el('span', { class: 'dash__bar' });
+    bar.style.setProperty('--h', `${Math.max(12, (n / topCount) * 100)}%`);
+    bar.style.setProperty('--i', String(i));
+    return el('li', null, bar, el('span', { class: 'dash__bar-label', text: name }));
+  }));
+
+  const card = el(
+    'div',
+    { class: 'dash' },
+    el('div', { class: 'dash__top' }, el('span', { class: 'dash__dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', { class: 'dash__title', text: 'portfolio / overview' }), el('span', { class: 'dash__live' }, el('span', { class: 'pulse', 'aria-hidden': 'true' }), 'Live data')),
+    el('div', { class: 'dash__kpis' }, kpi(completed.length, 'Projects completed'), kpi(Object.keys(toolCount).length, 'Tools used in projects'), kpi(certs, 'Certifications on track')),
+    el('figure', { class: 'dash__panel dash__panel--wide' }, el('figcaption', { class: 'dash__cap' }, 'Monthly revenue, 24 months ', el('span', { text: 'FreshMart project' })), svg),
+    el(
+      'div',
+      { class: 'dash__row' },
+      el('figure', { class: 'dash__panel' }, el('figcaption', { class: 'dash__cap', text: 'Projects by status' }), el('div', { class: 'dash__donut-wrap' }, donut, legend)),
+      el('figure', { class: 'dash__panel' }, el('figcaption', { class: 'dash__cap', text: 'Completed projects by tool' }), bars)
+    )
+  );
+  host.replaceChildren(card);
+  host.setAttribute('aria-label', `Portfolio at a glance: ${completed.length} projects completed, ${Object.keys(toolCount).length} tools used, ${certs} certifications on track.`);
+
+  const start = () => {
+    host.classList.add('is-in');
+    host.querySelectorAll('[data-count]').forEach((node) => {
+      const target = Number(node.dataset.count) || 0;
+      if (prefersReducedMotion()) {
+        node.textContent = String(target);
+        return;
+      }
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1200);
+        node.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  };
+  window.setTimeout(start, prefersReducedMotion() ? 0 : 450);
+
+  // Gentle 3D tilt that follows the pointer (fine pointers only)
+  if (!prefersReducedMotion() && window.matchMedia('(pointer: fine)').matches) {
+    const hero = host.closest('.hero') || document.body;
+    hero.addEventListener('pointermove', (event) => {
+      const r = host.getBoundingClientRect();
+      const x = (event.clientX - (r.left + r.width / 2)) / r.width;
+      const y = (event.clientY - (r.top + r.height / 2)) / r.height;
+      card.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+    });
+    hero.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  }
+}
+
+/** A soft glow that follows the pointer across cards. */
+function initSpotlight() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  const selector = '.pcard, .feature, .cert, .skill-chip, .scard, .decision, .bring__item, .quickview, .case-highlight, .lesson-group details, .evm__tile';
+  document.addEventListener('pointermove', (event) => {
+    const target = event.target.closest?.(selector);
+    if (!target) return;
+    const r = target.getBoundingClientRect();
+    target.style.setProperty('--mx', `${event.clientX - r.left}px`);
+    target.style.setProperty('--my', `${event.clientY - r.top}px`);
+  }, { passive: true });
+}
+
 function initHome(data) {
   const { site, projects } = data;
   renderHero(site);
+  renderHeroDashboard(site, projects);
   renderStats(site, projects);
   renderAbout(site);
   renderRecruiterFacts(site);
@@ -1451,7 +1591,6 @@ function initHome(data) {
   renderContact(site, projects);
   injectPersonSchema(site, projects);
   initNavSpy();
-  initBackground();
 
   // The page was empty when the browser first looked for the #anchor, so jump again now.
   const hash = window.location.hash;
@@ -1472,6 +1611,8 @@ async function start() {
     bindResume(data.site);
     initFooter(data.site);
     observeReveals();
+    initBackground();
+    initSpotlight();
   } catch (error) {
     console.error(error);
     showLoadError(error);

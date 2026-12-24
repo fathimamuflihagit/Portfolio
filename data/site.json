@@ -14,7 +14,7 @@
   "site": {
     "_url_help": "The full address of the live site, ending with a slash. Change this if you rename the repo or add a custom domain.",
     "url": "https://fathimamuflihagit.github.io/Portfolio/",
-    "last_updated": "2026-11-17",
+    "last_updated": "2026-12-24",
     "_formspree_help": "Paste only the form ID from Formspree, for example 'xyzabcde' from https://formspree.io/f/xyzabcde. See the README.",
     "formspree_id": ""
   },
@@ -767,7 +767,7 @@
     "_help": "Short intro lines shown under the section headings.",
     "bring_title": "What I bring",
     "featured_intro": "Three projects that show the whole path, from raw data to a recommendation.",
-    "projects_intro": "Every project uses a real public dataset. Filter by the role you're hiring for, or by tool.",
+    "projects_intro": "Each project uses a real public dataset or a course case study. Filter by the role you're hiring for, or by tool.",
     "journey_intro": "Two academic semesters at Sheridan College, then a work term from May 2027.",
     "certifications_intro": "Planned alongside coursework. Each one is marked as earned only once it is."
   },

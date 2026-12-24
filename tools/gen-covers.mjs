@@ -7,23 +7,35 @@ const require = createRequire(import.meta.url);
 const sharp = require('sharp');
 
 const OUT = new URL('../assets/img/projects/', import.meta.url).pathname;
+// Midnight + electric palette. The old colour names are kept as roles so each
+// cover's drawing code still reads the same: plum = deep indigo, peony = light
+// indigo, lemon = amber, sky = aqua, olive = violet, rose = coral.
 const P = {
-  sky: '#9AA7C0', thunder: '#434F70', peony: '#E5A3AD', plum: '#4C0C29', linen: '#E5E0D1', olive: '#83854E', lemon: '#EACE94',
-  deepThunder: '#2C3350', deepOlive: '#5C5E2E', rose: '#D14D72', blue: '#3D57A6', cream: '#FBF8F2', ink: '#241B2F',
+  sky: '#22D3C5', thunder: '#5B6785', peony: '#A5AEFF', plum: '#2B3590', linen: '#E6E9F2', olive: '#A78BFA', lemon: '#FFB547',
+  deepThunder: '#0B1020', deepOlive: '#0B1020', rose: '#FF6B8B', blue: '#6C7CFF', cream: '#F6F7FB', ink: '#0F1426',
 };
+// Each cover keeps its own accent (from its old background) on one shared midnight base.
+const ACCENT = { '#2B3590': '#6C7CFF', '#0B1020': '#22D3C5', '#E6E9F2': '#A78BFA', '#22D3C5': '#22D3C5', '#A5AEFF': '#A5AEFF', '#FFB547': '#FFB547', '#A78BFA': '#A78BFA' };
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const W = 1200, H = 675;
 
 function frame(spec, visual) {
-  const { bg, ink, sub, chip, chipInk, kicker, lines, note, glow } = spec;
+  const accent = spec.accent || ACCENT[spec.bg] || '#6C7CFF';
+  const bg = '#0B1020', ink = '#FFFFFF', sub = '#A9B2CC', chip = accent, chipInk = '#0B1020', glow = accent;
+  const { kicker, lines, note } = spec;
   const size = spec.size || (lines.some((l) => l.length > 15) ? 72 : 84);
   const lh = size * 1.04;
   const top = 250 - ((lines.length - 2) * lh) / 2;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
   s += `<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${glow}" stop-opacity="0.55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>`;
   s += `<rect width="${W}" height="${H}" fill="${bg}"/>`;
-  s += `<circle cx="930" cy="330" r="420" fill="url(#g)"/>`;
+  s += `<circle cx="930" cy="330" r="460" fill="url(#g)" opacity="0.75"/>`;
+  s += `<circle cx="80" cy="700" r="380" fill="url(#g)" opacity="0.25"/>`;
+  // glass panel behind the chart
+  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>`;
+  // accent line under the headline area
+  s += `<rect x="70" y="${H - 40}" width="120" height="5" rx="2.5" fill="${accent}"/>`;
   // dotted plotting grid on the right
   let dots = '';
   for (let x = 700; x <= 1160; x += 40) for (let y = 80; y <= 600; y += 40) dots += `<circle cx="${x}" cy="${y}" r="1.6"/>`;
@@ -82,7 +94,7 @@ const covers = [
       v += `<rect x="970" y="${550 - 400 * 0.076}" width="120" height="${400 * 0.076}" rx="10" fill="${P.lemon}"/>`;
       v += T(850, 590, 'Sales', { size: 24, anchor: 'middle', fill: '#FFFFFF' });
       v += T(1030, 590, 'Profit', { size: 24, anchor: 'middle', fill: '#FFFFFF' });
-      v += T(850, 245, '73%', { size: 36, weight: 800, anchor: 'middle', fill: P.plum });
+      v += T(850, 245, '73%', { size: 36, weight: 800, anchor: 'middle', fill: '#0B1020' });
       v += T(1030, 505, '8%', { size: 36, weight: 800, anchor: 'middle', fill: '#FFFFFF' });
       return v;
     })(),
@@ -161,7 +173,7 @@ const covers = [
         const x = 760 + c * 64, y = 150 + r * 86;
         const gone = (r * 6 + c) % 7 === 3 || (r * 6 + c) % 11 === 5;
         const op = gone ? 0.25 : 1;
-        const col = gone ? '#FFFFFF' : P.plum;
+        const col = gone ? '#FFFFFF' : P.blue;
         v += `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="14" fill="${col}"/><path d="M${x - 22} ${y + 44}a22 22 0 0 1 44 0z" fill="${col}"/></g>`;
       }
       return v;
@@ -175,9 +187,9 @@ const covers = [
       let v = '';
       v += `<rect x="790" y="250" width="130" height="300" rx="14" fill="${P.thunder}"/>`;
       v += `<rect x="970" y="180" width="130" height="370" rx="14" fill="${P.rose}"/>`;
-      v += T(1035, 150, '?', { size: 54, weight: 800, anchor: 'middle', fill: P.plum });
-      v += T(855, 595, 'Control', { size: 22, anchor: 'middle', fill: P.plum });
-      v += T(1035, 595, 'With ad', { size: 22, anchor: 'middle', fill: P.plum });
+      v += T(1035, 150, '?', { size: 54, weight: 800, anchor: 'middle', fill: '#FFFFFF' });
+      v += T(855, 595, 'Control', { size: 22, anchor: 'middle', fill: '#A9B2CC' });
+      v += T(1035, 595, 'With ad', { size: 22, anchor: 'middle', fill: '#A9B2CC' });
       return v;
     })(),
   },
@@ -215,7 +227,7 @@ const covers = [
     visual: (() => {
       let v = '';
       [['Sales', 0.82], ['Support', 0.55], ['Ops', 0.4], ['Tech', 0.3], ['Finance', 0.22]].forEach(([n, w], i) => {
-        v += T(730, 200 + i * 80, n, { size: 21, weight: 600, fill: P.thunder });
+        v += T(730, 200 + i * 80, n, { size: 21, weight: 600, fill: '#A9B2CC' });
         v += `<rect x="850" y="${176 + i * 80}" width="270" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.7"/>`;
         v += `<rect x="850" y="${176 + i * 80}" width="${270 * w}" height="34" rx="17" fill="${i === 0 ? P.rose : P.thunder}"/>`;
       });

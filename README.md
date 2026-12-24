@@ -431,7 +431,7 @@ You can move the site to your own address, such as `www.fathimamufliha.com`, at 
 
 ### Change the colours
 
-Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. The palette is Sky #9AA7C0, Thunder #434F70, Peony #E5A3AD, Plum #4C0C29, Linen #E5E0D1, Olive #83854E and Lemon #EACE94; Plum is the accent, and the chart colours (`--series-1`, `--series-2`) are deeper versions of Thunder and Peony so they stay readable and colour-blind safe. To change the accent, edit `--accent`, `--accent-hover`, `--accent-soft` and `--series-1` in both blocks. The home page background animation (`initBackground` in `js/main.js`) and the story blocks read these variables, so they follow automatically. Check your choice with a contrast checker such as https://webaim.org/resources/contrastchecker/: body text needs a ratio of at least 4.5 to 1.
+Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. The site is dark by default (midnight #0B1020 with an electric indigo accent and aqua for data); the sun/moon button switches to the light version, and the choice is remembered. The colour tokens are at the top of `css/style.css`: one block for light, one for dark. Edit `--accent`, `--accent-hover`, `--accent-soft`, `--series-1` and `--series-2` in both to change the look. The home page dashboard (`renderHeroDashboard`), the background animation (`initBackground`) and the story blocks read these tokens, so they follow automatically. Project covers are made with `tools/gen-covers.mjs`.
 
 ### Social preview image
 
