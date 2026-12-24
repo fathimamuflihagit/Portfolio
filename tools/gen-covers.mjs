@@ -7,29 +7,30 @@ const require = createRequire(import.meta.url);
 const sharp = require('sharp');
 
 const OUT = new URL('../assets/img/projects/', import.meta.url).pathname;
-// Midnight + electric palette. The old colour names are kept as roles so each
-// cover's drawing code still reads the same: plum = deep indigo, peony = light
-// indigo, lemon = amber, sky = aqua, olive = violet, rose = coral.
+// Bordo, forest green and cream palette. The old colour names are kept as roles
+// so each cover's drawing code still reads the same: plum = bordo, peony = cream,
+// lemon = cream, sky = mint, olive = caramel, rose = warm caramel, blue = mint.
 const P = {
-  sky: '#22D3C5', thunder: '#5B6785', peony: '#A5AEFF', plum: '#2B3590', linen: '#E6E9F2', olive: '#A78BFA', lemon: '#FFB547',
-  deepThunder: '#0B1020', deepOlive: '#0B1020', rose: '#FB923C', blue: '#6C7CFF', cream: '#F6F7FB', ink: '#0F1426',
+  sky: '#8FD3BF', thunder: '#6B7A76', peony: '#F5DABF', plum: '#6C151E', linen: '#F5E9DC', olive: '#D9A06A', lemon: '#F5DABF',
+  deepThunder: '#2A0A0E', deepOlive: '#2A0A0E', rose: '#E9A15B', blue: '#8FD3BF', cream: '#FFF6EC', ink: '#1A1412',
 };
-// Every project has its own vivid gradient (deep enough for white text).
+// Every project has its own gradient from the palette (deep enough for light text):
+// bordo, forest green, or a blend of the two.
 const GRADS = {
-  'rocky-mountain-bikes-power-bi': ['#b91c1c', '#ea580c'],
-  'retailco-aws-analytics-architecture': ['#1e3a8a', '#7c3aed'],
-  'corner-cup-store-performance': ['#3f1d0b', '#92400e'],
-  'ai-credit-risk-monitoring-project-plan': ['#1e1b4b', '#6d28d9'],
-  'freshmart-predictive-analytics': ['#065f46', '#0e7490'],
-  'retail-sales-dashboard': ['#1e40af', '#0e7490'],
-  'customer-churn-analysis': ['#5b21b6', '#2563eb'],
-  'marketing-campaign-roi': ['#9a3412', '#d97706'],
-  'stock-portfolio-tracker': ['#064e3b', '#3f6212'],
-  'ttc-bus-delays': ['#450a0a', '#991b1b'],
-  'hr-attrition-analytics': ['#3b0764', '#7e22ce'],
-  'delivery-performance': ['#365314', '#a16207'],
-  'ecommerce-database-design': ['#312e81', '#0369a1'],
-  'aws-data-pipeline': ['#115e59', '#4338ca'],
+  'rocky-mountain-bikes-power-bi': ['#4a0e15', '#9e2a35'],
+  'retailco-aws-analytics-architecture': ['#08221f', '#1c5f57'],
+  'corner-cup-store-performance': ['#2e0a0e', '#7a3a1e'],
+  'ai-credit-risk-monitoring-project-plan': ['#0f3d3a', '#6c151e'],
+  'freshmart-predictive-analytics': ['#0b302d', '#2e7a6a'],
+  'retail-sales-dashboard': ['#6c151e', '#0f3d3a'],
+  'customer-churn-analysis': ['#061a18', '#0f3d3a'],
+  'marketing-campaign-roi': ['#5a1018', '#a4492c'],
+  'stock-portfolio-tracker': ['#0f3d3a', '#4a6b2e'],
+  'ttc-bus-delays': ['#2a060a', '#6c151e'],
+  'hr-attrition-analytics': ['#3a0a10', '#7a1f2b'],
+  'delivery-performance': ['#0f3d3a', '#8a6a2e'],
+  'ecommerce-database-design': ['#14322f', '#3e5f5a'],
+  'aws-data-pipeline': ['#08221f', '#6c151e'],
 };
 // Each cover keeps its own accent (from its old background) on one shared midnight base.
 const ACCENT = { '#2B3590': '#6C7CFF', '#0B1020': '#22D3C5', '#E6E9F2': '#A78BFA', '#22D3C5': '#22D3C5', '#A5AEFF': '#A5AEFF', '#FFB547': '#FFB547', '#A78BFA': '#A78BFA' };
@@ -38,9 +39,9 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const W = 1200, H = 675;
 
 function frame(spec, visual, id) {
-  const [g1, g2] = GRADS[id] || ['#4c1d95', '#be185d'];
-  const accent = '#FFFFFF';
-  const bg = 'url(#bgGrad)', ink = '#FFFFFF', sub = 'rgba(255,255,255,0.82)', chip = '#FFFFFF', chipInk = g1, glow = '#FFFFFF';
+  const [g1, g2] = GRADS[id] || ['#4a0e15', '#0f3d3a'];
+  const accent = '#F5DABF';
+  const bg = 'url(#bgGrad)', ink = '#FFF6EC', sub = 'rgba(255,246,236,0.84)', chip = '#F5DABF', chipInk = g1, glow = '#F5DABF';
   const { kicker, lines, note } = spec;
   const size = spec.size || (lines.some((l) => l.length > 15) ? 72 : 84);
   const lh = size * 1.04;
@@ -53,7 +54,7 @@ function frame(spec, visual, id) {
   s += `<circle cx="980" cy="60" r="520" fill="url(#g)" opacity="0.28"/>`;
   s += `<circle cx="60" cy="760" r="520" fill="url(#shade)" opacity="0.9"/>`;
   // glass panel behind the chart
-  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#0B1020" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.22"/>`;
+  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#140608" fill-opacity="0.22" stroke="#F5DABF" stroke-opacity="0.24"/>`;
   // accent line under the headline area
   s += `<rect x="70" y="${H - 40}" width="120" height="5" rx="2.5" fill="${accent}"/>`;
   // dotted plotting grid on the right
@@ -114,7 +115,7 @@ const covers = [
       v += `<rect x="970" y="${550 - 400 * 0.076}" width="120" height="${400 * 0.076}" rx="10" fill="${P.lemon}"/>`;
       v += T(850, 590, 'Sales', { size: 24, anchor: 'middle', fill: '#FFFFFF' });
       v += T(1030, 590, 'Profit', { size: 24, anchor: 'middle', fill: '#FFFFFF' });
-      v += T(850, 245, '73%', { size: 36, weight: 800, anchor: 'middle', fill: '#0B1020' });
+      v += T(850, 245, '73%', { size: 36, weight: 800, anchor: 'middle', fill: '#2A0A0E' });
       v += T(1030, 505, '8%', { size: 36, weight: 800, anchor: 'middle', fill: '#FFFFFF' });
       return v;
     })(),
@@ -208,8 +209,8 @@ const covers = [
       v += `<rect x="790" y="250" width="130" height="300" rx="14" fill="${P.thunder}"/>`;
       v += `<rect x="970" y="180" width="130" height="370" rx="14" fill="${P.rose}"/>`;
       v += T(1035, 150, '?', { size: 54, weight: 800, anchor: 'middle', fill: '#FFFFFF' });
-      v += T(855, 595, 'Control', { size: 22, anchor: 'middle', fill: '#A9B2CC' });
-      v += T(1035, 595, 'With ad', { size: 22, anchor: 'middle', fill: '#A9B2CC' });
+      v += T(855, 595, 'Control', { size: 22, anchor: 'middle', fill: '#EAD8C4' });
+      v += T(1035, 595, 'With ad', { size: 22, anchor: 'middle', fill: '#EAD8C4' });
       return v;
     })(),
   },
@@ -247,7 +248,7 @@ const covers = [
     visual: (() => {
       let v = '';
       [['Sales', 0.82], ['Support', 0.55], ['Ops', 0.4], ['Tech', 0.3], ['Finance', 0.22]].forEach(([n, w], i) => {
-        v += T(730, 200 + i * 80, n, { size: 21, weight: 600, fill: '#A9B2CC' });
+        v += T(730, 200 + i * 80, n, { size: 21, weight: 600, fill: '#EAD8C4' });
         v += `<rect x="850" y="${176 + i * 80}" width="270" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.7"/>`;
         v += `<rect x="850" y="${176 + i * 80}" width="${270 * w}" height="34" rx="17" fill="${i === 0 ? P.rose : P.thunder}"/>`;
       });

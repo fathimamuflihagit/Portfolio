@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261224c';
+} from './projects.js?v=20261224d';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -57,7 +57,7 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#120a24' : '#fcfaff');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0a1e1c' : '#faf1e7');
     if (save) {
       try {
         localStorage.setItem('theme', theme);
