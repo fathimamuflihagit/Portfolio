@@ -1616,7 +1616,7 @@
       "cover_image": "assets/img/projects/ai-credit-risk-monitoring-project-plan.webp",
       "cover_alt": "Cover: A CA$2M plan to spot risky loans early. A risk line rising past an alert threshold.",
       "hide_cover": true,
-      "featured": false,
+      "featured": true,
       "github_url": "",
       "live_dashboard_url": "",
       "request": {
@@ -2994,7 +2994,7 @@
       "cover_image": "assets/img/projects/freshmart-predictive-analytics.webp",
       "cover_alt": "Cover: 14% to 18%, and it is not luck. Two bars compare loyalty sign-up rates for the old and new checkout, beside a rising revenue trend line.",
       "hide_cover": true,
-      "featured": false,
+      "featured": true,
       "github_url": "",
       "live_dashboard_url": "",
       "request": {

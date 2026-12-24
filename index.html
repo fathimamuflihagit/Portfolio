@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="Aspiring data analyst turning messy data into clear business decisions. Available for co-op from May 2027.">
   <meta name="twitter:image" content="https://fathimamuflihagit.github.io/Portfolio/assets/img/og-image.png">
 
-  <meta name="theme-color" content="#faf1e7">
+  <meta name="theme-color" content="#07110f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -39,16 +39,17 @@
       var root = document.documentElement;
       root.classList.add('js');
       try {
-        var saved = localStorage.getItem('theme');
+        var saved = localStorage.getItem('theme-v2');
         if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261224d">
-  <link rel="modulepreload" href="js/projects.js?v=20261224d">
-  <script type="module" src="js/main.js?v=20261224d"></script>
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261224f">
+  <link rel="modulepreload" href="js/projects.js?v=20261224f">
+  <script type="module" src="js/main.js?v=20261224f"></script>
 </head>
 
 <body data-page="home">

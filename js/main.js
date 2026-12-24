@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261224d';
+} from './projects.js?v=20261224f';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -49,6 +49,18 @@ function toast(message) {
   }, 2600);
 }
 
+/** Scrolls with the smooth-scroll engine when it is running, or natively. */
+function smoothTo(target, { instant = false } = {}) {
+  const lenis = window.__lenis;
+  const offset = -((document.getElementById('site-header')?.offsetHeight || 64) + 24);
+  if (lenis && !instant) {
+    lenis.scrollTo(target, { offset: typeof target === 'number' ? 0 : offset });
+    return;
+  }
+  if (typeof target === 'number') window.scrollTo({ top: target, behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth' });
+  else if (target) target.scrollIntoView({ behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+}
+
 function initTheme() {
   const root = document.documentElement;
   const button = $('#theme-toggle');
@@ -57,10 +69,10 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0a1e1c' : '#faf1e7');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#07110f' : '#faf1e7');
     if (save) {
       try {
-        localStorage.setItem('theme', theme);
+        localStorage.setItem('theme-v2', theme);
       } catch (error) {
         /* private browsing: the choice simply is not remembered */
       }
@@ -118,7 +130,7 @@ function initScrollUi() {
 
   if (toTop) {
     toTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      smoothTo(0);
       const brand = $('.brand');
       if (brand) brand.focus({ preventScroll: true });
     });
@@ -204,6 +216,11 @@ function initFooter(site) {
 /* Home page sections ------------------------------------------------------- */
 
 function renderHero(site) {
+  const nameHost = $('.hero__name');
+  const words = String(site.person?.name || '').trim().split(/\s+/).filter(Boolean);
+  if (nameHost && words.length) {
+    nameHost.replaceChildren(...words.map((word) => el('span', { class: 'hero__name-line', text: word })));
+  }
   const host = $('#hero-roles');
   const roles = filled(site.hero?.roles);
   if (host && roles.length) {
@@ -424,7 +441,7 @@ function renderSkills(site, projects, grid) {
             if (!grid) return;
             grid.setTool(tool.name);
             const target = $('#projects');
-            if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+            if (target) smoothTo(target);
           },
         } : { class: 'skill-chip is-static', 'data-tool': tool.name },
         el('span', { class: 'skill-chip__tile' }, holder),
@@ -1619,8 +1636,78 @@ function initHome(data) {
   }
 }
 
+/**
+ * A small cursor (a dot and a trailing ring) on mouse devices. The ring grows
+ * over anything clickable. Skipped for touch screens and reduced motion.
+ */
+function initCursor() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || prefersReducedMotion()) return;
+  const root = document.documentElement;
+  const dot = el('div', { class: 'cursor cursor--dot', 'aria-hidden': 'true' });
+  const ring = el('div', { class: 'cursor cursor--ring', 'aria-hidden': 'true' });
+  document.body.append(ring, dot);
+  root.classList.add('has-cursor');
+  let x = -100;
+  let y = -100;
+  let rx = x;
+  let ry = y;
+  let shown = false;
+  let raf = 0;
+  const loop = () => {
+    rx += (x - rx) * 0.2;
+    ry += (y - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? window.requestAnimationFrame(loop) : 0;
+  };
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    x = event.clientX;
+    y = event.clientY;
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    if (!shown) {
+      shown = true;
+      rx = x;
+      ry = y;
+      root.classList.add('cursor-on');
+    }
+    if (!raf) raf = window.requestAnimationFrame(loop);
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { shown = false; root.classList.remove('cursor-on'); });
+  document.addEventListener('pointerover', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const text = target?.closest('input, textarea, select, [contenteditable="true"]');
+    root.classList.toggle('cursor-text', Boolean(text));
+    ring.classList.toggle('is-hover', Boolean(!text && target?.closest('a, button, [role="button"], label, summary, .pcard, .skill-chip')));
+  });
+  window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+  window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+}
+
+/** Smooth, weighted scrolling (Lenis, stored with the site). Mouse devices only. */
+function initSmoothScroll() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || prefersReducedMotion()) return;
+  const script = document.createElement('script');
+  script.src = 'js/vendor/lenis.min.js?v=20261224f';
+  script.async = true;
+  script.onload = () => {
+    if (typeof window.Lenis !== 'function') return;
+    try {
+      const header = document.getElementById('site-header');
+      window.__lenis = new window.Lenis({
+        autoRaf: true,
+        lerp: 0.11,
+        anchors: { offset: -((header?.offsetHeight || 64) + 24) },
+      });
+    } catch (error) {
+      /* smooth scrolling is a nice-to-have: native scrolling keeps working */
+    }
+  };
+  document.head.append(script);
+}
+
 async function start() {
   initTheme();
+  initCursor();
   initMenu();
   try {
     const data = await loadData();
@@ -1632,6 +1719,7 @@ async function start() {
     observeReveals();
     initBackground();
     initSpotlight();
+    initSmoothScroll();
   } catch (error) {
     console.error(error);
     showLoadError(error);

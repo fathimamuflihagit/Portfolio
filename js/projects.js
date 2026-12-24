@@ -16,7 +16,7 @@
  * ---------------------------------------------------------------------------
  */
 
-import { renderStory } from './story.js?v=20261224d';
+import { renderStory } from './story.js?v=20261224f';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CHART_JS_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js';
@@ -736,27 +736,71 @@ export function projectCard(project, site) {
   return card;
 }
 
-function featureRow(project, site) {
+function featureRow(project, site, index) {
   const roles = (project.role_tags || []).map((tag) => roleLabel(site, tag)).join(', ');
   const url = projectUrl(project);
-  return el(
+  const numbers = (project.highlights || []).filter((item) => item && item.value && item.label).slice(0, 3);
+  const card = el(
     'article',
     { class: 'feature reveal' },
-    el('a', { class: 'feature__media', href: url, tabindex: '-1', 'aria-hidden': 'true' }, coverImage(project)),
+    el('span', { class: 'feature__index', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
     el(
       'div',
       { class: 'feature__body' },
       el('div', { class: 'feature__meta' }, badge(project.status), el('span', { text: roles })),
       el('h3', { class: 'feature__title' }, el('a', { href: url, text: project.title })),
       el('p', { class: 'feature__tagline', text: project.tagline }),
-      el(
-        'ol',
-        { class: 'feature__steps', 'aria-label': 'Parts of this project' },
-        (project.subprojects || []).map((sub) => el('li', null, el('span', { text: sub.title }), el('span', { text: sub.tool })))
-      ),
-      el('p', { class: 'feature__cta' }, el('a', { class: 'text-link', href: url }, 'View case study', el('span', { class: 'sr-only', text: `: ${project.title}` })))
+      el('ul', { class: 'tag-list feature__tools', 'aria-label': 'Tools' }, (project.tools || []).map((tool) => el('li', { class: 'tag', text: tool }))),
+      el('p', { class: 'feature__cta' }, el('a', { class: 'btn btn--secondary', href: url }, 'View case study', el('span', { class: 'sr-only', text: `: ${project.title}` })))
+    ),
+    el(
+      'div',
+      { class: 'feature__side' },
+      el('a', { class: 'feature__media', href: url, tabindex: '-1', 'aria-hidden': 'true' }, coverImage(project)),
+      numbers.length
+        ? el(
+            'dl',
+            { class: 'feature__numbers', 'aria-label': 'Key numbers' },
+            numbers.map((item) => el('div', null, el('dt', { text: item.label }), el('dd', { text: item.value })))
+          )
+        : null
     )
   );
+  card.style.setProperty('--i', String(index));
+  return card;
+}
+
+/**
+ * On large screens the featured cards pin and stack as you scroll (CSS sticky).
+ * This only shades and shrinks each card a little as the next one covers it.
+ */
+function initDeck(host) {
+  const cards = $$('.feature', host);
+  const query = window.matchMedia('(min-width: 64rem) and (min-height: 44rem)');
+  if (cards.length < 2 || prefersReducedMotion()) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    if (!query.matches) {
+      cards.forEach((card) => card.style.removeProperty('--cover'));
+      return;
+    }
+    for (let i = 0; i < cards.length - 1; i += 1) {
+      const a = cards[i].getBoundingClientRect();
+      const b = cards[i + 1].getBoundingClientRect();
+      const cover = Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height)));
+      cards[i].style.setProperty('--cover', cover.toFixed(3));
+    }
+  };
+  const request = () => {
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
 }
 
 export function renderFeatured({ site, projects }) {
@@ -768,7 +812,9 @@ export function renderFeatured({ site, projects }) {
     if (section) section.hidden = true;
     return;
   }
-  host.append(...featured.map((project) => featureRow(project, site)));
+  host.classList.add('deck');
+  host.append(...featured.map((project, index) => featureRow(project, site, index)));
+  initDeck(host);
 }
 
 /* 6. Filterable grid ------------------------------------------------------- */
