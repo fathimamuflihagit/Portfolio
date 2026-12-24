@@ -431,7 +431,7 @@ You can move the site to your own address, such as `www.fathimamufliha.com`, at 
 
 ### Change the colours
 
-Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. The site uses a vivid violet, pink and orange palette on a light base (a dark version is one click away with the sun/moon button). Colour tokens are at the top of `css/style.css`, one block for light and one for dark; `--grad` is the signature gradient. The moving background is the `.aurora` layer (CSS), with faint chart shapes on a canvas (`initBackground` in `js/main.js`). Project covers come from `tools/gen-covers.mjs`, where `GRADS` sets each project's gradient.
+Open `css/style.css`. Section 2, "Design tokens", lists every colour as a variable, once for light mode and once for dark mode. The site uses a vivid indigo, violet and cyan palette (with a little orange) on a light base (a dark version is one click away with the sun/moon button). Colour tokens are at the top of `css/style.css`, one block for light and one for dark; `--grad` is the signature gradient. The moving background is the `.aurora` layer (CSS), with faint chart shapes on a canvas (`initBackground` in `js/main.js`). Project covers come from `tools/gen-covers.mjs`, where `GRADS` sets each project's gradient.
 
 To add your photo: put it in `assets/img/` (a square image, at least 400 × 400 pixels), then set `"photo": "assets/img/your-file.jpg"` and `"photo_alt"` under `person` in `data/site.json`. It appears in the top section with an animated gradient ring.
 

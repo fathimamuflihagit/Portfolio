@@ -12,22 +12,22 @@ const OUT = new URL('../assets/img/projects/', import.meta.url).pathname;
 // indigo, lemon = amber, sky = aqua, olive = violet, rose = coral.
 const P = {
   sky: '#22D3C5', thunder: '#5B6785', peony: '#A5AEFF', plum: '#2B3590', linen: '#E6E9F2', olive: '#A78BFA', lemon: '#FFB547',
-  deepThunder: '#0B1020', deepOlive: '#0B1020', rose: '#FF6B8B', blue: '#6C7CFF', cream: '#F6F7FB', ink: '#0F1426',
+  deepThunder: '#0B1020', deepOlive: '#0B1020', rose: '#FB923C', blue: '#6C7CFF', cream: '#F6F7FB', ink: '#0F1426',
 };
 // Every project has its own vivid gradient (deep enough for white text).
 const GRADS = {
-  'rocky-mountain-bikes-power-bi': ['#be185d', '#ea580c'],
+  'rocky-mountain-bikes-power-bi': ['#b91c1c', '#ea580c'],
   'retailco-aws-analytics-architecture': ['#1e3a8a', '#7c3aed'],
-  'corner-cup-store-performance': ['#7c2d12', '#c2410c'],
-  'ai-credit-risk-monitoring-project-plan': ['#4c1d95', '#be185d'],
+  'corner-cup-store-performance': ['#3f1d0b', '#92400e'],
+  'ai-credit-risk-monitoring-project-plan': ['#1e1b4b', '#6d28d9'],
   'freshmart-predictive-analytics': ['#065f46', '#0e7490'],
   'retail-sales-dashboard': ['#1e40af', '#0e7490'],
-  'customer-churn-analysis': ['#86198f', '#db2777'],
-  'marketing-campaign-roi': ['#c2410c', '#be185d'],
+  'customer-churn-analysis': ['#5b21b6', '#2563eb'],
+  'marketing-campaign-roi': ['#9a3412', '#d97706'],
   'stock-portfolio-tracker': ['#064e3b', '#3f6212'],
-  'ttc-bus-delays': ['#991b1b', '#c2410c'],
-  'hr-attrition-analytics': ['#5b21b6', '#a21caf'],
-  'delivery-performance': ['#78350f', '#a16207'],
+  'ttc-bus-delays': ['#450a0a', '#991b1b'],
+  'hr-attrition-analytics': ['#3b0764', '#7e22ce'],
+  'delivery-performance': ['#365314', '#a16207'],
   'ecommerce-database-design': ['#312e81', '#0369a1'],
   'aws-data-pipeline': ['#115e59', '#4338ca'],
 };
