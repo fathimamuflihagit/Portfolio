@@ -30,7 +30,7 @@ import {
   initProjectGrid,
   initProjectPage,
   refreshCharts,
-} from './projects.js?v=20261224f';
+} from './projects.js?v=20261224g';
 
 const SKILL_ICONS_PATH = 'assets/img/icons/'; // logos from Simple Icons (CC0), stored with the site
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -69,7 +69,7 @@ function initTheme() {
   const apply = (theme, save) => {
     root.setAttribute('data-theme', theme);
     if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#07110f' : '#faf1e7');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0f0709' : '#faf1e7');
     if (save) {
       try {
         localStorage.setItem('theme-v2', theme);
@@ -1687,7 +1687,7 @@ function initCursor() {
 function initSmoothScroll() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || prefersReducedMotion()) return;
   const script = document.createElement('script');
-  script.src = 'js/vendor/lenis.min.js?v=20261224f';
+  script.src = 'js/vendor/lenis.min.js?v=20261224g';
   script.async = true;
   script.onload = () => {
     if (typeof window.Lenis !== 'function') return;

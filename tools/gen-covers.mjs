@@ -7,30 +7,30 @@ const require = createRequire(import.meta.url);
 const sharp = require('sharp');
 
 const OUT = new URL('../assets/img/projects/', import.meta.url).pathname;
-// Bordo, forest green and cream palette. The old colour names are kept as roles
-// so each cover's drawing code still reads the same: plum = bordo, peony = cream,
-// lemon = cream, sky = mint, olive = caramel, rose = warm caramel, blue = mint.
+// Wine and champagne palette. The old colour names are kept as roles so each
+// cover's drawing code still reads the same: plum = bordo, peony = champagne,
+// lemon = champagne, sky = caramel, olive = caramel, rose = warm caramel, blue = caramel.
 const P = {
-  sky: '#8FD3BF', thunder: '#6B7A76', peony: '#F5DABF', plum: '#6C151E', linen: '#F5E9DC', olive: '#D9A06A', lemon: '#F5DABF',
-  deepThunder: '#2A0A0E', deepOlive: '#2A0A0E', rose: '#E9A15B', blue: '#8FD3BF', cream: '#FFF6EC', ink: '#1A1412',
+  sky: '#E8B57E', thunder: '#7A6A66', peony: '#F2D3B3', plum: '#6C151E', linen: '#F5E9DC', olive: '#D9A06A', lemon: '#F2D3B3',
+  deepThunder: '#2A0A0E', deepOlive: '#2A0A0E', rose: '#E9A15B', blue: '#E8B57E', cream: '#FFF6EC', ink: '#1A1412',
 };
-// Every project has its own gradient from the palette (deep enough for light text):
-// bordo, forest green, or a blend of the two.
+// Every project has its own gradient from the wine family (deep enough for light text):
+// wine, deep bordo, coffee, copper, caramel and bronze.
 const GRADS = {
   'rocky-mountain-bikes-power-bi': ['#4a0e15', '#9e2a35'],
-  'retailco-aws-analytics-architecture': ['#08221f', '#1c5f57'],
+  'retailco-aws-analytics-architecture': ['#1a0a0c', '#5a1018'],
   'corner-cup-store-performance': ['#2e0a0e', '#7a3a1e'],
-  'ai-credit-risk-monitoring-project-plan': ['#0f3d3a', '#6c151e'],
-  'freshmart-predictive-analytics': ['#0b302d', '#2e7a6a'],
-  'retail-sales-dashboard': ['#6c151e', '#0f3d3a'],
-  'customer-churn-analysis': ['#061a18', '#0f3d3a'],
+  'ai-credit-risk-monitoring-project-plan': ['#140608', '#6c151e'],
+  'freshmart-predictive-analytics': ['#3a1a14', '#9a5f28'],
+  'retail-sales-dashboard': ['#6c151e', '#2a0a0e'],
+  'customer-churn-analysis': ['#1a0a0c', '#4a2a2c'],
   'marketing-campaign-roi': ['#5a1018', '#a4492c'],
-  'stock-portfolio-tracker': ['#0f3d3a', '#4a6b2e'],
+  'stock-portfolio-tracker': ['#2b1714', '#7d5a3a'],
   'ttc-bus-delays': ['#2a060a', '#6c151e'],
   'hr-attrition-analytics': ['#3a0a10', '#7a1f2b'],
-  'delivery-performance': ['#0f3d3a', '#8a6a2e'],
-  'ecommerce-database-design': ['#14322f', '#3e5f5a'],
-  'aws-data-pipeline': ['#08221f', '#6c151e'],
+  'delivery-performance': ['#3a1a10', '#a0662e'],
+  'ecommerce-database-design': ['#241614', '#5a4632'],
+  'aws-data-pipeline': ['#140608', '#8e2430'],
 };
 // Each cover keeps its own accent (from its old background) on one shared midnight base.
 const ACCENT = { '#2B3590': '#6C7CFF', '#0B1020': '#22D3C5', '#E6E9F2': '#A78BFA', '#22D3C5': '#22D3C5', '#A5AEFF': '#A5AEFF', '#FFB547': '#FFB547', '#A78BFA': '#A78BFA' };
@@ -39,9 +39,9 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const W = 1200, H = 675;
 
 function frame(spec, visual, id) {
-  const [g1, g2] = GRADS[id] || ['#4a0e15', '#0f3d3a'];
-  const accent = '#F5DABF';
-  const bg = 'url(#bgGrad)', ink = '#FFF6EC', sub = 'rgba(255,246,236,0.84)', chip = '#F5DABF', chipInk = g1, glow = '#F5DABF';
+  const [g1, g2] = GRADS[id] || ['#4a0e15', '#2a0a0e'];
+  const accent = '#F2D3B3';
+  const bg = 'url(#bgGrad)', ink = '#FFF6EC', sub = 'rgba(255,246,236,0.84)', chip = '#F2D3B3', chipInk = g1, glow = '#F2D3B3';
   const { kicker, lines, note } = spec;
   const size = spec.size || (lines.some((l) => l.length > 15) ? 72 : 84);
   const lh = size * 1.04;
@@ -54,7 +54,7 @@ function frame(spec, visual, id) {
   s += `<circle cx="980" cy="60" r="520" fill="url(#g)" opacity="0.28"/>`;
   s += `<circle cx="60" cy="760" r="520" fill="url(#shade)" opacity="0.9"/>`;
   // glass panel behind the chart
-  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#140608" fill-opacity="0.22" stroke="#F5DABF" stroke-opacity="0.24"/>`;
+  s += `<rect x="690" y="70" width="470" height="540" rx="28" fill="#140608" fill-opacity="0.22" stroke="#F2D3B3" stroke-opacity="0.24"/>`;
   // accent line under the headline area
   s += `<rect x="70" y="${H - 40}" width="120" height="5" rx="2.5" fill="${accent}"/>`;
   // dotted plotting grid on the right
